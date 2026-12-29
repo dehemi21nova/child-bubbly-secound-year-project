@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Student Attendance - Teacher</title>
+    <link rel="stylesheet" href="../../assets/css/teacher-dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #FF8C00;
+            --primary-hover: #FF7A00;
+        }
+
+        .main-content {
+            padding: 2rem;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding-top: 120px;
+        }
+
+        .gallery-header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1rem 0;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background: var(--primary-hover);
+            transform: scale(1.05);
+        }
+
+        .gallery-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0;
+        }
+
+        /* Attendance Marking Section */
+        .attendance-section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            border-bottom: 2px solid var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-color), #FFA726);
+            color: white;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            padding: 2rem;
+            background: white;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+
+        .filter-left {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .filter-right {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-group input,
+        .filter-group select {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            min-width: 180px;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
+        }
+
+        .filter-group input[type="date"]:valid {
+            color: #333;
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #FFA726);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 140, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        /* Statistics Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            padding: 2rem;
+            background: white;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .stat-card h3 {
+            margin: 0 0 10px 0;
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .stat-card .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-card.absent .stat-number {
+            color: #e74c3c;
+        }
+
+        .stat-card.late .stat-number {
+            color: #f39c12;
+        }
+
+        .stat-card.excused .stat-number {
+            color: #3498db;
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f9f9f9;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        .status-select {
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+        }
+
+        .status-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
+        }
+
+        /* Summary Section */
+        .attendance-summary-section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+            overflow: hidden;
+        }
+
+        .summary-tabs {
+            display: flex;
+            background: #f9f9f9;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .summary-tab-btn {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .summary-tab-btn.active {
+            background: white;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .summary-tab-btn:hover {
+            background: #f0f0f0;
+            color: var(--primary-color);
+        }
+
+        .summary-content {
+            padding: 2rem;
+        }
+
+        .summary-tab-content {
+            display: none;
+        }
+
+        .summary-tab-content.active {
+            display: block;
+        }
+
+        .summary-tab-content h3 {
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-size: 20px;
+        }
+
+        .comparison-controls,
+        .individual-controls {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .summary-table-container {
+            overflow-x: auto;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .summary-table thead {
+            background: #f9f9f9;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .summary-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .summary-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .summary-table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        .summary-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            z-index: 2000;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification.success {
+            background: #27ae60;
+        }
+
+        .notification.error {
+            background: #e74c3c;
+        }
+
+        .notification.info {
+            background: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (from teacher-dashboard) -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="brand">
+                    <a href="../../index.html" class="logo" title="Bubbly Home">
+                        <img src="../../../Images/Bubbly copy.png" alt="Bubbly logo" class="logo-img" />
+                    </a>
+                    <div class="brand-text">
+                        <h1 class="brand-title">Bubbly</h1>
+                        <span class="brand-subtitle">Kids Learning</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <a href="teacher-dashboard.html" class="nav-link">Home</a>
+                <a href="./teacher-lms.html" class="nav-link">Academic Activity</a>
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">Attendance <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="my-attendance.html" class="dropdown-item">My Attendance</a>
+                        <a href="teacher-student-attendance.html" class="dropdown-item active">Student Attendance</a>
+                    </div>
+                </div>
+                <a href="../chat/student-teacher-chat.html" class="nav-link">Chat</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search here..." aria-label="Search" id="globalSearch">
+                </div>
+                <button class="icon-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+                <div class="profile-pop" onclick="window.location.href='teacher-profile-improved.html'" title="Edit Profile">
+                    <img id="profileAvatar" src="../../../Images/logo.jpg" alt="avatar">
+                    <div class="profile-info-text">
+                        <div class="profile-id-class">
+                            <span id="teacherId">ID: --</span>
+                            <span id="teacherClass">Class: --</span>
+                        </div>
+                        <div class="profile-name" id="userName">Teacher</div>
+                    </div>
+                </div>
+                <button class="icon-btn logout-btn" title="Logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="gallery-header">
+            <a href="teacher-dashboard.html" class="back-button" title="Back to Dashboard">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h1><i class="fas fa-calendar-check"></i> Student Attendance</h1>
+        </div>
+
+        <!-- Attendance Marking Section -->
+        <div class="attendance-section">
+            <div class="section-header">
+                <h2><i class="fas fa-clipboard-list"></i> Mark Attendance</h2>
+                <div class="section-controls">
+                    <button class="btn btn-secondary btn-sm" onclick="printAttendance()">
+                        <i class="fas fa-print"></i> Print
+                    </button>
+                    <button class="btn btn-secondary btn-sm" onclick="exportAttendance()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-row">
+                    <div class="filter-left">
+                        <div class="filter-group">
+                            <label>Class (Your Assigned Class)</label>
+                            <input type="text" id="classNameDisplay" readonly style="background: #f5f5f5;">
+                        </div>
+                        <div class="filter-group">
+                            <label for="dateFilter">Date</label>
+                            <input type="date" id="dateFilter" onchange="handleDateChange()">
+                        </div>
+                    </div>
+                    <div class="filter-right">
+                        <button class="btn btn-primary" onclick="markAllAsPresent()">
+                            <i class="fas fa-check-circle"></i> Mark All Present
+                        </button>
+                        <button class="btn btn-primary" onclick="saveAttendanceChanges()">
+                            <i class="fas fa-save"></i> Save All Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <div class="stat-number" id="totalStudents">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Present</h3>
+                    <div class="stat-number" id="presentCount">0</div>
+                </div>
+                <div class="stat-card absent">
+                    <h3>Absent</h3>
+                    <div class="stat-number" id="absentCount">0</div>
+                </div>
+                <div class="stat-card late">
+                    <h3>Late</h3>
+                    <div class="stat-number" id="lateCount">0</div>
+                </div>
+                <div class="stat-card excused">
+                    <h3>Excused</h3>
+                    <div class="stat-number" id="excusedCount">0</div>
+                </div>
+            </div>
+
+            <!-- Attendance Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Student ID</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 40px; color: #999;">
+                                <i class="fas fa-spinner fa-spin" style="font-size: 24px; color: var(--primary-color); margin-right: 10px;"></i>
+                                Loading...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Attendance Summary Section -->
+        <div class="attendance-summary-section">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-bar"></i> Attendance Summary</h2>
+                <div class="summary-controls">
+                    <button class="btn btn-secondary" onclick="exportSummary()">
+                        <i class="fas fa-download"></i> Export Summary
+                    </button>
+                    <button class="btn btn-secondary" onclick="printSummary()">
+                        <i class="fas fa-print"></i> Print Summary
+                    </button>
+                </div>
+            </div>
+            
+            <div class="summary-tabs">
+                <button class="summary-tab-btn active" onclick="showSummaryTab('comparison')">Class Summary</button>
+                <button class="summary-tab-btn" onclick="showSummaryTab('individual')">Individual Summary</button>
+            </div>
+
+            <div class="summary-content">
+                <!-- Class Summary Tab -->
+                <div id="comparison-summary-student" class="summary-tab-content active">
+                    <h3>Class Attendance Summary</h3>
+                    <div class="comparison-controls">
+                        <div class="filter-group">
+                            <label for="comparisonPeriod">Period</label>
+                            <select id="comparisonPeriod" onchange="loadStudentComparisonData()">
+                                <option value="">Select Period</option>
+                                <option value="today">Today</option>
+                                <option value="current-week">Current Week</option>
+                                <option value="current-month">Current Month</option>
+                                <option value="last-month">Last Month</option>
+                                <option value="current-year">Current Year</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="comparisonDate">Date</label>
+                            <input type="date" id="comparisonDate" onchange="loadStudentComparisonData()">
+                        </div>
+                    </div>
+                    <div class="summary-table-container">
+                        <table class="summary-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Present</th>
+                                    <th>Absent</th>
+                                    <th>Late</th>
+                                    <th>Excused</th>
+                                    <th>Attendance Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonTableBodyStudent">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; padding: 20px; color: #999;">
+                                        Select a period to view class attendance summary.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Individual Summary Tab -->
+                <div id="individual-summary-student" class="summary-tab-content">
+                    <h3>Individual Student Summary</h3>
+                    <div class="individual-controls">
+                        <div class="filter-group">
+                            <label for="studentSelect">Select Student *</label>
+                            <select id="studentSelect" onchange="loadStudentIndividualSummary()">
+                                <option value="">Select a student...</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="individualDate">Date</label>
+                            <input type="date" id="individualDate" onchange="loadStudentIndividualSummary()">
+                        </div>
+                        <div class="filter-group">
+                            <label for="individualPeriod">Period</label>
+                            <select id="individualPeriod" onchange="loadStudentIndividualSummary()">
+                                <option value="">Select Period</option>
+                                <option value="today">Today</option>
+                                <option value="current-week">Current Week</option>
+                                <option value="current-month">Current Month</option>
+                                <option value="last-month">Last Month</option>
+                                <option value="current-year">Current Year</option>
+                                <option value="all-time">All Time</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="studentIndividualSummaryContent">
+                        <p style="text-align: center; padding: 40px; color: #666;">
+                            Select a student to view their attendance summary.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const API_BASE_URL = window.API_BASE_URL || window.location.origin;
+        let allAttendances = [];
+        let filteredAttendances = [];
+        let teacherClass = null;
+        let changedRecords = new Map();
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                // Load teacher's assigned class
+                await loadTeacherClass();
+                
+                // Set today's date as default
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('dateFilter').value = today;
+                document.getElementById('comparisonDate').value = today;
+                document.getElementById('individualDate').value = today;
+                
+                // Load initial data
+                await loadAttendanceData();
+                await loadStudentsForSummary();
+            } catch (error) {
+                console.error('Initialization error:', error);
+                showNotification('Error initializing page', 'error');
+            }
+        });
+
+        async function loadTeacherClass() {
+            try {
+                const token = localStorage.getItem('token');
+
+                const response = await fetch(`${API_BASE_URL}/api/teacher/profile`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    const responseData = await response.json();
+
+                    
+                    // Extract classMongoId - try multiple possible locations
+                    let classMongoId = null;
+                    
+                    // Try direct property
+                    if (responseData.classMongoId) {
+                        classMongoId = responseData.classMongoId;
+
+                    }
+                    // Try data.classMongoId
+                    else if (responseData.data && responseData.data.classMongoId) {
+                        classMongoId = responseData.data.classMongoId;
+
+                    }
+                    // Try data.teacher.classMongoId
+                    else if (responseData.data && responseData.data.teacher && responseData.data.teacher.classMongoId) {
+                        classMongoId = responseData.data.teacher.classMongoId;
+
+                    }
+                    
+                    // Extract teacher data
+                    const teacherData = responseData.data?.teacher || responseData.teacher || {};
+
+                    
+                    const className = teacherData?.profile?.class || teacherData?.profile?.className || 'Unknown Class';
+
+                    
+                    if (!classMongoId) {
+                        console.error('❌ No classMongoId found in response. Full response:', JSON.stringify(responseData, null, 2));
+                        showNotification('Your class is not assigned yet. Please contact your administrator.', 'warning');
+                        return;
+                    }
+                    
+                    teacherClass = {
+                        _id: classMongoId,
+                        name: className
+                    };
+
+                    
+                    // Update the class display field
+                    const classNameDisplay = document.getElementById('classNameDisplay');
+                    if (classNameDisplay) {
+                        classNameDisplay.value = teacherClass.name;
+                    }
+                } else {
+                    console.error('❌ API Error - Status:', response.status, response.statusText);
+                    const errorText = await response.text();
+                    console.error('Error response:', errorText);
+                    showNotification('Unable to load your class information (Status: ' + response.status + ')', 'error');
+                }
+            } catch (error) {
+                console.error('❌ Error loading teacher class:', error);
+                showNotification('Error loading class information: ' + error.message, 'error');
+            }
+        }
+
+        function handleDateChange() {
+            loadAttendanceData().catch(error => {
+                console.error('Error loading attendance:', error);
+                showNotification('Error loading attendance data', 'error');
+            });
+        }
+
+        async function loadAttendanceData() {
+            try {
+                if (!teacherClass) {
+                    showNotification('Teacher class information not available', 'error');
+                    return;
+                }
+
+                const token = localStorage.getItem('token');
+                const dateFilter = document.getElementById('dateFilter').value || new Date().toISOString().split('T')[0];
+
+                const url = `${API_BASE_URL}/api/attendance/class/${teacherClass._id}?date=${dateFilter}`;
+
+                
+                const response = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.text();
+                    console.error('❌ API Error Response:', response.status, errorData);
+                    throw new Error(`Failed to load attendance data (${response.status})`);
+                }
+
+                const data = await response.json();
+
+                
+                if (data && Array.isArray(data)) {
+                    allAttendances = data;
+                    filteredAttendances = [...allAttendances];
+                    
+                    // Log student names for debugging
+                    if (data.length > 0) {
+
+                    }
+                    
+                    changedRecords.clear();
+                    updateStats();
+                    renderTable();
+                    showNotification(`Loaded ${data.length} students`, 'success');
+                } else {
+                    throw new Error('Invalid response format');
+                }
+            } catch (error) {
+                console.error('Error loading attendance:', error);
+                showNotification('Error: ' + error.message, 'error');
+                allAttendances = [];
+                filteredAttendances = [];
+                renderTable();
+            }
+        }
+
+        function updateStats() {
+            const stats = {
+                total: filteredAttendances.length,
+                present: 0,
+                absent: 0,
+                late: 0,
+                excused: 0
+            };
+
+            filteredAttendances.forEach(record => {
+                if (record.status === 'present') stats.present++;
+                else if (record.status === 'absent') stats.absent++;
+                else if (record.status === 'late') stats.late++;
+                else if (record.status === 'excused') stats.excused++;
+            });
+
+            document.getElementById('totalStudents').textContent = stats.total;
+            document.getElementById('presentCount').textContent = stats.present;
+            document.getElementById('absentCount').textContent = stats.absent;
+            document.getElementById('lateCount').textContent = stats.late;
+            document.getElementById('excusedCount').textContent = stats.excused;
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('attendanceTableBody');
+
+            if (filteredAttendances.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No students found for your class. Please check if your class is properly assigned.</p>
+                        </td>
+                    </tr>
+                `;
+                console.warn('⚠️ No students to render. Check class assignment.');
+                return;
+            }
+
+            tbody.innerHTML = filteredAttendances.map(record => `
+                <tr data-student-id="${record.student._id}">
+                    <td>${record.student.name || (record.student.firstName + ' ' + record.student.lastName).trim() || 'Unknown'}</td>
+                    <td>${record.student.studentId || record.student.indexNo || 'N/A'}</td>
+                    <td>${record.student.email || 'N/A'}</td>
+                    <td>
+                        <select class="status-select" onchange="updateStatus('${record.student._id}', this.value)">
+                            <option value="">Not Marked</option>
+                            <option value="present" ${record.status === 'present' ? 'selected' : ''}>Present</option>
+                            <option value="absent" ${record.status === 'absent' ? 'selected' : ''}>Absent</option>
+                            <option value="late" ${record.status === 'late' ? 'selected' : ''}>Late</option>
+                            <option value="excused" ${record.status === 'excused' ? 'selected' : ''}>Excused</option>
+                        </select>
+                    </td>
+                </tr>
+            `).join('');
+
+        }
+
+        function updateStatus(studentId, status) {
+            const record = filteredAttendances.find(r => r.student._id === studentId);
+            if (record) {
+                record.status = status === '' ? null : status;
+                changedRecords.set(studentId, {
+                    studentId: studentId,
+                    classId: teacherClass._id,
+                    status: record.status
+                });
+                updateStats();
+                saveIndividualAttendanceChange(studentId, record.status);
+            }
+        }
+
+        async function saveIndividualAttendanceChange(studentId, status) {
+            try {
+                const token = localStorage.getItem('token');
+                const dateFilter = document.getElementById('dateFilter').value || new Date().toISOString().split('T')[0];
+
+                
+                const response = await fetch(`${API_BASE_URL}/api/attendance/upsert`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        studentId: studentId,
+                        classId: teacherClass._id,
+                        status: status,
+                        date: dateFilter
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    console.error('❌ Error response from API:', errorData);
+                    showNotification('Error saving attendance: ' + (errorData.message || 'Unknown error'), 'error');
+                } else {
+                    const savedData = await response.json();
+
+                }
+            } catch (error) {
+                console.error('❌ Error saving attendance change:', error);
+                showNotification('Error saving attendance change: ' + error.message, 'error');
+            }
+        }
+
+        async function saveAttendanceChanges() {
+            try {
+                const token = localStorage.getItem('token');
+                const dateFilter = document.getElementById('dateFilter').value || new Date().toISOString().split('T')[0];
+
+                if (filteredAttendances.length === 0) {
+                    showNotification('No students to save', 'warning');
+                    return;
+                }
+
+                const attendances = filteredAttendances.map(record => ({
+                    studentId: record.student._id,
+                    classId: teacherClass._id,
+                    status: record.status,
+                    notes: record.notes || ''
+                }));
+
+                const response = await fetch(`${API_BASE_URL}/api/attendance/save-multiple`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        attendances: attendances,
+                        classId: teacherClass._id,
+                        date: dateFilter
+                    })
+                });
+
+                if (response.ok) {
+                    showNotification('Attendance saved successfully', 'success');
+                    changedRecords.clear();
+                    await loadAttendanceData();
+                } else {
+                    const errorData = await response.json();
+                    showNotification(errorData.message || 'Error saving attendance', 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Error saving attendance changes', 'error');
+            }
+        }
+
+        async function markAllAsPresent() {
+            if (filteredAttendances.length === 0) {
+                showNotification('No students to mark', 'warning');
+                return;
+            }
+
+            if (!confirm(`Mark all ${filteredAttendances.length} students as present?`)) {
+                return;
+            }
+
+            try {
+                const token = localStorage.getItem('token');
+                const dateFilter = document.getElementById('dateFilter').value || new Date().toISOString().split('T')[0];
+
+                filteredAttendances.forEach(record => {
+                    record.status = 'present';
+                });
+                allAttendances.forEach(record => {
+                    record.status = 'present';
+                });
+
+                updateStats();
+                renderTable();
+                showNotification(`Marked ${filteredAttendances.length} students as present`, 'success');
+
+                // Save to server
+                const response = await fetch(`${API_BASE_URL}/api/attendance/mark-all-present`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        classId: teacherClass._id,
+                        date: dateFilter
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    console.error('Error saving on server:', errorData.message);
+                    showNotification('Error saving to server: ' + errorData.message, 'error');
+                    await loadAttendanceData();
+                }
+            } catch (error) {
+                console.error('Error marking all students present:', error);
+                showNotification('Error marking all students present', 'error');
+                await loadAttendanceData();
+            }
+        }
+
+        async function loadStudentsForSummary() {
+            try {
+                if (!teacherClass) {
+                    console.warn('⚠️ Teacher class not loaded yet');
+                    return;
+                }
+
+                const token = localStorage.getItem('token');
+                const response = await fetch(`${API_BASE_URL}/api/attendance/class/${teacherClass._id}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    const studentSelect = document.getElementById('studentSelect');
+                    
+                    if (!studentSelect) {
+                        console.warn('⚠️ studentSelect element not found');
+                        return;
+                    }
+                    
+                    // Clear existing options except the placeholder
+                    const optionsToRemove = studentSelect.querySelectorAll('option:not([disabled])');
+                    optionsToRemove.forEach(opt => opt.remove());
+                    
+                    const students = new Map();
+
+                    data.forEach(record => {
+                        if (record.student && !students.has(record.student._id)) {
+                            students.set(record.student._id, record.student);
+                        }
+                    });
+
+                    students.forEach(student => {
+                        const option = document.createElement('option');
+                        option.value = student._id;
+                        const studentName = student.name || `${student.firstName} ${student.lastName}`.trim() || 'Unknown';
+                        option.textContent = studentName;
+                        studentSelect.appendChild(option);
+                    });
+                } else {
+                    console.error('❌ Failed to load students:', response.status);
+                }
+            } catch (error) {
+                console.error('Error loading students for summary:', error);
+            }
+        }
+
+        async function loadStudentComparisonData() {
+            try {
+                if (!teacherClass) {
+                    showNotification('Class information not loaded', 'warning');
+                    return;
+                }
+
+                const token = localStorage.getItem('token');
+                const period = document.getElementById('comparisonPeriod').value;
+                const date = document.getElementById('comparisonDate').value;
+
+                let url = `${API_BASE_URL}/api/attendance/filter/summary?classId=${teacherClass._id}`;
+                if (period) url += `&period=${period}`;
+                if (date) url += `&startDate=${date}`;
+
+                const response = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.text();
+                    console.error('❌ API Error:', response.status, errorData);
+                    throw new Error(`Failed to load comparison data (${response.status})`);
+                }
+
+                const data = await response.json();
+
+                renderComparisonTable(data.data?.studentSummary || []);
+            } catch (error) {
+                console.error('Error loading comparison data:', error);
+                showNotification('Error: ' + error.message, 'error');
+                renderComparisonTable([]);
+            }
+        }
+
+        function renderComparisonTable(students) {
+            const tbody = document.getElementById('comparisonTableBodyStudent');
+
+            if (!students || students.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 20px; color: #999;">
+                            No data available for selected filters.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = students.map(student => `
+                <tr>
+                    <td>${student.studentName}</td>
+                    <td>${student.presentCount || 0}</td>
+                    <td>${student.absentCount || 0}</td>
+                    <td>${student.lateCount || 0}</td>
+                    <td>${student.excusedCount || 0}</td>
+                    <td>${student.attendanceRate ? (student.attendanceRate * 100).toFixed(1) + '%' : '0%'}</td>
+                </tr>
+            `).join('');
+        }
+
+        async function loadStudentIndividualSummary() {
+            try {
+                const token = localStorage.getItem('token');
+                const studentId = document.getElementById('studentSelect').value;
+                const period = document.getElementById('individualPeriod').value;
+                const date = document.getElementById('individualDate').value;
+
+                if (!studentId) {
+                    document.getElementById('studentIndividualSummaryContent').innerHTML = `
+                        <p style="text-align: center; padding: 40px; color: #666;">
+                            Select a student to view their attendance summary.
+                        </p>
+                    `;
+                    return;
+                }
+
+                let url = `${API_BASE_URL}/api/attendance/filter/summary?studentId=${studentId}&classId=${teacherClass._id}`;
+                if (period) url += `&period=${period}`;
+                if (date) url += `&startDate=${date}`;
+
+                const response = await fetch(url, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.text();
+                    console.error('❌ API Error:', response.status, errorData);
+                    throw new Error(`Failed to load individual summary (${response.status})`);
+                }
+
+                const data = await response.json();
+
+                
+                // Try both the new 'individual' field and the old 'studentSummary[0]' for backwards compatibility
+                const summary = data.data?.individual || data.data?.studentSummary?.[0];
+
+                if (!summary) {
+                    document.getElementById('studentIndividualSummaryContent').innerHTML = `
+                        <p style="text-align: center; padding: 40px; color: #999;">
+                            No attendance records found for this student.
+                        </p>
+                    `;
+                    return;
+                }
+
+                renderIndividualSummary(summary);
+            } catch (error) {
+                console.error('Error loading individual summary:', error);
+                showNotification('Error: ' + error.message, 'error');
+            }
+        }
+
+        function renderIndividualSummary(summary) {
+            const content = document.getElementById('studentIndividualSummaryContent');
+            // attendanceRate is already in percentage format (0-100) from the API
+            const attendanceRate = summary.attendanceRate ? summary.attendanceRate.toFixed(1) : 0;
+
+            content.innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Records</h3>
+                        <div class="stat-number">${summary.totalRecords || 0}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Present</h3>
+                        <div class="stat-number">${summary.presentCount || 0}</div>
+                    </div>
+                    <div class="stat-card absent">
+                        <h3>Absent</h3>
+                        <div class="stat-number">${summary.absentCount || 0}</div>
+                    </div>
+                    <div class="stat-card late">
+                        <h3>Late</h3>
+                        <div class="stat-number">${summary.lateCount || 0}</div>
+                    </div>
+                    <div class="stat-card excused">
+                        <h3>Excused</h3>
+                        <div class="stat-number">${summary.excusedCount || 0}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Attendance Rate</h3>
+                        <div class="stat-number" style="color: var(--primary-color);">${attendanceRate}%</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showSummaryTab(tab) {
+            const tabs = document.querySelectorAll('.summary-tab-content');
+            const buttons = document.querySelectorAll('.summary-tab-btn');
+
+            tabs.forEach(t => t.classList.remove('active'));
+            buttons.forEach(b => b.classList.remove('active'));
+
+            if (tab === 'comparison') {
+                document.getElementById('comparison-summary-student').classList.add('active');
+                buttons[0].classList.add('active');
+            } else {
+                document.getElementById('individual-summary-student').classList.add('active');
+                buttons[1].classList.add('active');
+            }
+        }
+
+        function exportAttendance() {
+            if (filteredAttendances.length === 0) {
+                showNotification('No data to export', 'error');
+                return;
+            }
+
+            let csv = 'Student Name,Student ID,Email,Status\n';
+            filteredAttendances.forEach(record => {
+                csv += `"${record.student.name}","${record.student.studentId}","${record.student.email}","${record.status || 'Not Marked'}"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `student-attendance-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            showNotification('Attendance exported successfully', 'success');
+        }
+
+        function exportSummary() {
+            const tbody = document.getElementById('comparisonTableBodyStudent');
+            if (!tbody || tbody.innerHTML.includes('No data available')) {
+                showNotification('No summary data to export', 'error');
+                return;
+            }
+
+            let csv = 'Student Name,Present,Absent,Late,Excused,Attendance Rate\n';
+            tbody.querySelectorAll('tr').forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length >= 6) {
+                    csv += `"${cells[0].textContent}","${cells[1].textContent}","${cells[2].textContent}","${cells[3].textContent}","${cells[4].textContent}","${cells[5].textContent}"\n`;
+                }
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `attendance-summary-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            showNotification('Summary exported successfully', 'success');
+        }
+
+        function printAttendance() {
+            if (filteredAttendances.length === 0) {
+                showNotification('No data to print', 'error');
+                return;
+            }
+
+            const printWindow = window.open('', '', 'height=600,width=800');
+            let html = `
+                <html>
+                <head>
+                    <title>Student Attendance Report</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        h1 { text-align: center; color: #333; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+                        th { background-color: #FF8C00; color: white; }
+                        tr:nth-child(even) { background-color: #f9f9f9; }
+                    </style>
+                </head>
+                <body>
+                    <h1>Student Attendance Report</h1>
+                    <p>Class: ${teacherClass.name}</p>
+                    <p>Date: ${new Date().toLocaleDateString()}</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Student ID</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            filteredAttendances.forEach(record => {
+                html += `
+                    <tr>
+                        <td>${record.student.name}</td>
+                        <td>${record.student.studentId}</td>
+                        <td>${record.student.email}</td>
+                        <td>${record.status || 'Not Marked'}</td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+
+            printWindow.document.write(html);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function printSummary() {
+            const tbody = document.getElementById('comparisonTableBodyStudent');
+            if (!tbody || tbody.innerHTML.includes('No data available')) {
+                showNotification('No summary data to print', 'error');
+                return;
+            }
+
+            const printWindow = window.open('', '', 'height=600,width=800');
+            let html = `
+                <html>
+                <head>
+                    <title>Attendance Summary Report</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        h1 { text-align: center; color: #333; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+                        th { background-color: #FF8C00; color: white; }
+                        tr:nth-child(even) { background-color: #f9f9f9; }
+                    </style>
+                </head>
+                <body>
+                    <h1>Attendance Summary Report</h1>
+                    <p>Class: ${teacherClass.name}</p>
+                    <p>Date: ${new Date().toLocaleDateString()}</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Present</th>
+                                <th>Absent</th>
+                                <th>Late</th>
+                                <th>Excused</th>
+                                <th>Attendance Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            tbody.querySelectorAll('tr').forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length >= 6) {
+                    html += `
+                        <tr>
+                            <td>${cells[0].textContent}</td>
+                            <td>${cells[1].textContent}</td>
+                            <td>${cells[2].textContent}</td>
+                            <td>${cells[3].textContent}</td>
+                            <td>${cells[4].textContent}</td>
+                            <td>${cells[5].textContent}</td>
+                        </tr>
+                    `;
+                }
+            });
+
+            html += `
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+
+            printWindow.document.write(html);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            window.location.href = '../../login.html';
+        }
+    </script>
+</body>
+</html>

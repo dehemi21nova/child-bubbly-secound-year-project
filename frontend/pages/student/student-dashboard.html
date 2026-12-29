@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bubby — Student Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/student-dashboard.css">
+  <link rel="stylesheet" href="../../assets/css/student-marks.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Left side with logo and brand -->
+      <div class="header-left">
+        <div class="brand" aria-label="Bubby brand">
+          <a href="../../index.html" class="logo" title="Bubbly Home">
+            <img src="../../../Images/Bubbly copy.png" alt="Bubbly logo" class="logo-img" />
+          </a>
+          <div class="brand-text">
+            <h1 class="brand-title">Bubbly</h1>
+            <span class="brand-subtitle">Kids Learning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center navigation -->
+      <nav class="main-nav">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="./student-lessons.html" class="nav-link">Academic Activity</a>
+        <a href="./student-finance.html" class="nav-link">Finance</a>
+        <a href="../chat/student-teacher-chat.html" class="nav-link">Chat</a>
+      </nav>
+
+      <!-- Right side actions -->
+      <div class="header-actions">
+        <div class="search-container">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search here..." aria-label="Search" id="globalSearch">
+        </div>
+        <button class="icon-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+        <div class="profile-pop" onclick="window.location.href='student-profile-improved.html'" title="Edit Profile">
+          <img id="profileAvatar" src="../../../Images/logo.jpg" alt="avatar">
+          <div class="profile-info">
+            <div class="profile-name" id="userName">Student</div>
+            <div class="profile-details">
+              <span id="studentId">ID: --</span>
+              <span id="studentClass">Class: --</span>
+            </div>
+          </div>
+        </div>
+        <button class="icon-btn logout-btn" title="Logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <style>
+    /* Gallery Header Styles */
+    :root {
+      --primary-color: #FF8C00;
+      --primary-hover: #FF7A00;
+    }
+
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding: 1rem 0;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .back-button:hover {
+      background: var(--primary-hover);
+      transform: scale(1.05);
+    }
+
+    .gallery-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2d3748;
+      margin: 0;
+    }
+  </style>
+
+  <main class="dashboard-main">
+
+    <!-- 5-Grid Dashboard Layout -->
+    <div class="dashboard-container">
+
+      <!-- GRID 1: Top Navigation / Page Sections -->
+      <section class="grid-1 top-navigation-section kids" aria-label="Quick access for kids">
+        <div class="qa-header redesigned">
+          <div class="qa-header-left">
+            <h2 class="qa-title">Quick Access</h2>
+          </div>
+        </div>
+        <div class="quick-access-panel" id="quickAccessPanel">
+          <div class="qa-item" onclick="window.location.href='student-lessons.html'">
+            <div class="qa-icon"><i class="fas fa-book-open"></i></div>
+            <div class="qa-text">
+              <h3>Academic Activity</h3>
+              <p>View & submit PDFs</p>
+            </div>
+            <div class="qa-accent"></div>
+          </div>
+
+          <div class="qa-item" data-section="finance" onclick="window.location.href='student-finance.html'">
+            <div class="qa-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="qa-text">
+              <h3>Finance</h3>
+              <p>Budget & expense tracking</p>
+            </div>
+            <div class="qa-accent"></div>
+          </div>
+
+          <div class="qa-item" data-section="messages" onclick="window.location.href='../chat/student-teacher-chat.html'">
+            <div class="qa-icon"><i class="fas fa-envelope"></i></div>
+            <div class="qa-text">
+              <h3>Chat</h3>
+              <p>Communications & alerts</p>
+            </div>
+            <div class="qa-accent"></div>
+          </div>
+
+          <div class="qa-item" data-section="attendance" onclick="window.location.href='student-attendance.html'">
+            <div class="qa-icon"><i class="fas fa-calendar-check"></i></div>
+            <div class="qa-text">
+              <h3>My Attendance</h3>
+              <p>Daily attendance records</p>
+            </div>
+            <div class="qa-accent"></div>
+          </div>
+
+          <div class="qa-item" data-section="gallery" onclick="navigateToSection('gallery')">
+            <div class="qa-icon"><i class="fas fa-images"></i></div>
+            <div class="qa-text">
+              <h3>Gallery</h3>
+              <p>Photos & media collection</p>
+            </div>
+            <div class="qa-accent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRID 2: Top Grid Section (Parallel Widgets) -->
+      <section class="grid-2 widgets-section">
+        <div class="widgets-container">
+          
+          <!-- Column 1: Attendance -->
+        </div>
+      </section>
+
+      <!-- GRID 2.5: Student Marks Section -->
+      <section class="grid-2-5 marks-section">
+        <div class="page-container" style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+          <h2 class="section-title" style="font-size: 1.5rem; font-weight: 600; color: #2d3748; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-star" style="color: #ff8c42;"></i>
+            My Grades
+          </h2>
+          <div id="studentMarksContainer">
+            <div class="loading-state">
+              <div class="loading-spinner"></div>
+              <p>Loading your grades...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GRID 3: Three-column layout (Calendar | Upcoming Events | Today's Meal) - Full Width -->
+      <section class="grid-3 three-column-row">
+        <div class="dashboard-layout-container">
+
+          <!-- Column 1: Calendar -->
+          <div class="left-panel">
+            <div class="widget calendar-widget" data-aos="fade-up" data-aos-delay="100">
+              <div class="calendar-header">
+                <h3><i class="fas fa-calendar-alt"></i> Calendar</h3>
+                <div class="calendar-nav">
+                  <button class="nav-btn prev-month"><i class="fas fa-chevron-left"></i></button>
+                  <span class="current-month">October 2025</span>
+                  <button class="nav-btn next-month"><i class="fas fa-chevron-right"></i></button>
+                </div>
+              </div>
+
+              <div class="calendar-grid">
+                <div class="calendar-days">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div id="calendarDates" class="calendar-dates">
+                  <!-- Dates will be generated dynamically by `generateCalendar()` -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Upcoming Events -->
+          <div class="center-panel">
+            <div class="widget events-widget" id="upcomingEventsContainer" data-aos="fade-up" data-aos-delay="150">
+              <div class="events-header">
+                <h3><i class="fas fa-calendar-plus"></i> Upcoming Events</h3>
+              </div>
+              <div class="widget-content">
+                <div class="events-list" aria-live="polite">
+                  <!-- Upcoming events will be injected here by `loadStudentEvents()` -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Today's Meal -->
+          <div class="right-panel">
+            <div class="widget meal-widget-panel" data-aos="fade-up" data-aos-delay="200">
+              <div class="widget-header">
+                <div class="header-content">
+                  <h3><i class="fas fa-utensils"></i> Today's Meal</h3>
+                  <div class="meal-date" id="studentMealDate"></div>
+                </div>
+              </div>
+              <div class="widget-content">
+                <div class="meal-cards" id="studentMealCards">
+                  <div class="meal-loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>Loading today's meals...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+    </main>
+
+    <!-- GRID 5: Footer -->
+    <footer class="grid-5 main-footer">
+      <div class="footer-container">
+        <!-- Footer Top Section -->
+        <div class="footer-top">
+          <div class="footer-column">
+            <div class="footer-brand">
+              <img src="../../../Images/Bubbly copy.png" alt="Bubbly Logo" class="footer-logo">
+              <div class="footer-brand-info">
+                <h4>Bubbly</h4>
+                <p class="footer-tagline">Kids Learning Platform</p>
+              </div>
+            </div>
+            <p class="footer-description">Empowering children through innovative learning experiences and comprehensive educational management solutions.</p>
+            <div class="footer-social">
+              <a href="#" class="social-icon" title="Facebook" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="social-icon" title="Twitter" aria-label="Twitter">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="social-icon" title="Instagram" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#" class="social-icon" title="LinkedIn" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h4 class="footer-title">Support</h4>
+            <ul class="footer-links">
+              <li><a href="#help">Help Center</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+              <li><a href="#feedback">Send Feedback</a></li>
+              <li><a href="#report">Report Issue</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h4 class="footer-title">Contact Info</h4>
+            <div class="contact-details">
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <p class="label">Email</p>
+                  <a href="mailto:bubblyofficial@gmail.com">bubblyofficial@gmail.com</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                  <p class="label">Phone</p>
+                  <a href="tel:+2560703604098">0703604098</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Divider -->
+        <div class="footer-divider"></div>
+
+        <!-- Footer Bottom Section -->
+        <div class="footer-bottom">
+          <div class="footer-bottom-content">
+            <p class="copyright">&copy; 2025 <strong>Bubbly Learning Platform</strong>. All rights reserved.</p>
+            <div class="footer-legal-links">
+              <a href="#privacy">Privacy Policy</a>
+              <span class="divider">•</span>
+              <a href="#terms">Terms of Service</a>
+              <span class="divider">•</span>
+              <a href="#cookies">Cookie Policy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="../../assets/js/config.js?v=202510222100"></script>
+    <script src="../../assets/js/student-dashboard.js?v=202510222100"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="../../assets/js/attendance.js?v=202510222100"></script>
+    <script src="../../assets/js/student-marks.js?v=202510222100"></script>
+</body>
+</html>

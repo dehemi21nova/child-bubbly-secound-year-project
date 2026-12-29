@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Lessons - KinderConnect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/lessons.css">
+  <link rel="stylesheet" href="../../assets/css/student-dashboard.css">
+
+  <style>
+    /* Gallery Header Styles */
+    :root {
+      --primary-color: #FF8C00;
+      --primary-hover: #FF7A00;
+    }
+
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding: 1rem 0;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .back-button:hover {
+      background: var(--primary-hover);
+      transform: scale(1.05);
+    }
+
+    .gallery-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2d3748;
+      margin: 0;
+    }
+  </style>
+
+</head>
+
+<body style="padding: 0px;">
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Left side with logo and brand -->
+      <div class="header-left">
+        <div class="brand" aria-label="Bubby brand">
+          <a href="../../index.html" class="logo" title="Bubbly Home">
+            <img src="../../../Images/Bubbly copy.png" alt="Bubbly logo" class="logo-img" />
+          </a>
+          <div class="brand-text">
+            <h1 class="brand-title">Bubbly</h1>
+            <span class="brand-subtitle">Kids Learning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center navigation -->
+      <nav class="main-nav">
+        <a href="./student-dashboard.html" class="nav-link">Home</a>
+        <a href="./student-lessons.html" class="nav-link active">Academic Activity</a>
+        <a href="./student-finance.html" class="nav-link">Finance</a>
+        <a href="../chat/student-teacher-chat.html" class="nav-link">Chat</a>
+      </nav>
+
+      <!-- Right side actions -->
+      <div class="header-actions">
+        <div class="search-container">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search here..." aria-label="Search" id="globalSearch">
+        </div>
+        <button class="icon-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+        <div class="profile-pop" onclick="window.location.href='student-profile-improved.html'" title="Edit Profile">
+          <img id="profileAvatar" src="../../../Images/logo.jpg" alt="avatar">
+          <div class="profile-info">
+            <div class="profile-name" id="userName">Student</div>
+            <div class="profile-details">
+              <span id="studentId">ID: --</span>
+              <span id="studentClass">Class: --</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="page-container">
+
+    <!-- Standardized Header -->
+    <div class="gallery-header">
+      <a href="student-dashboard.html" class="back-button" title="Back to home">
+        <i class="fas fa-arrow-left"></i>
+      </a>
+      <h1>Academic Activity</h1>
+    </div>
+
+    <!-- Lessons Container -->
+    <div class="lessons-container">
+      <div id="statsBar" style="display:none;"></div>
+      <h2 class="section-title">
+        <i class="fas fa-list"></i>
+        Available Lessons
+      </h2>
+      <div id="lessonsList">
+        <div class="loading-state">
+          <div class="loading-spinner"></div>
+          <p>Loading your lessons...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/config.js"></script>
+  <script>
+    // Load student profile data in header
+    function loadStudentProfileData() {
+      try {
+        const token = localStorage.getItem('token');
+        if (!token) {
+
+          return;
+        }
+
+        const API_BASE_URL = window.API_BASE_URL || window.location.origin;
+
+        fetch(`${API_BASE_URL}/api/student/profile`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
+        })
+        .then(response => {
+          if (!response.ok) throw new Error('Failed to load profile');
+          return response.json();
+        })
+        .then(data => {
+          if (data.success && data.data && data.data.student) {
+            const student = data.data.student;
+            
+            // Update student name
+            const userName = document.getElementById('userName');
+            if (userName) {
+              const fullName = `${student.firstName || ''} ${student.lastName || ''}`.trim();
+              userName.textContent = fullName || 'Student';
+            }
+            
+            // Update student ID
+            const studentId = document.getElementById('studentId');
+            if (studentId) {
+              const id = student.indexNo || student._id || '--';
+              studentId.textContent = `ID: ${id}`;
+            }
+            
+            // Update student class
+            const studentClass = document.getElementById('studentClass');
+            if (studentClass) {
+              const assignedClass = student.profile?.class || student.profile?.classId || '--';
+              studentClass.textContent = `Class: ${assignedClass}`;
+            }
+            
+            // Update profile avatar
+            const profileAvatar = document.getElementById('profileAvatar');
+            if (profileAvatar) {
+              const avatarSrc = student.profile?.avatar || student.profilePhoto;
+              if (avatarSrc) {
+                profileAvatar.src = avatarSrc;
+              }
+            }
+          }
+        })
+        .catch(error => {
+          console.error('Error loading student profile:', error);
+          // Try cached user data
+          try {
+            const cached = JSON.parse(localStorage.getItem('studentProfile') || localStorage.getItem('user') || '{}');
+            if (cached && cached.firstName) {
+              const userName = document.getElementById('userName');
+              if (userName) {
+                const fullName = `${cached.firstName || ''} ${cached.lastName || ''}`.trim();
+                userName.textContent = fullName || 'Student';
+              }
+              
+              const studentId = document.getElementById('studentId');
+              if (studentId) {
+                const id = cached.indexNo || cached._id || '--';
+                studentId.textContent = `ID: ${id}`;
+              }
+              
+              const studentClass = document.getElementById('studentClass');
+              if (studentClass) {
+                const assignedClass = cached.profile?.class || cached.profile?.classId || '--';
+                studentClass.textContent = `Class: ${assignedClass}`;
+              }
+            }
+          } catch (_) {}
+        });
+      } catch (error) {
+        console.error('Error loading student profile data:', error);
+      }
+    }
+
+    // Load profile when page is ready
+    document.addEventListener('DOMContentLoaded', loadStudentProfileData);
+    // Also try loading immediately
+    loadStudentProfileData();
+  </script>
+  <script src="../../assets/js/student-lessons.js"></script>
+  <script src="../../assets/js/student-dashboard.js?v=202510222100"></script>
+
+</body>
+
+</html>

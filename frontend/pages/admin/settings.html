@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Bubby</title>
+    <link rel="stylesheet" href="../../assets/css/admin-dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-home"></i> Dashboard</h2>
+            </div>
+            <nav class="nav-menu">
+                <!-- Quick Access Section -->
+                <div class="nav-section">
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('inactive-users')">
+                        <i class="fas fa-user-slash"></i>
+                        <span>Inactive Users</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('kids')">
+                        <i class="fas fa-child"></i>
+                        <span>Kids</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('teachers')">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Teachers</span>
+                    </a>
+                    <a href="class-management.html" class="nav-item">
+                        <i class="fas fa-school"></i>
+                        <span>Classes</span>
+                    </a>
+                </div>
+                
+                <!-- Management Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <div class="nav-dropdown">
+                        <a href="#" class="nav-item nav-dropdown-toggle" onclick="toggleAttendanceDropdown(event)">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Attendance</span>
+                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </a>
+                        <div class="nav-dropdown-menu" id="attendanceDropdown">
+                            <a href="student-attendance.html" class="nav-dropdown-item">
+                                <i class="fas fa-users"></i>
+                                <span>Student Attendance</span>
+                            </a>
+                            <a href="teacher-attendance.html" class="nav-dropdown-item">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Teacher Attendance</span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="finance-management.html" class="nav-item">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Finance</span>
+                    </a>
+                    <a href="event-activity-management.html" class="nav-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>Events & Activities</span>
+                    </a>
+                    <a href="meal-management.html" class="nav-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Meal</span>
+                    </a>
+                    <a href="media-gallery.html" class="nav-item">
+                        <i class="fas fa-images"></i>
+                        <span>Media & Gallery</span>
+                    </a>
+                </div>
+                
+                <!-- Communication Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <a href="../chat/student-teacher-chat.html" class="nav-item">
+                        <i class="fas fa-comments"></i>
+                        <span>Chat</span>
+                    </a>
+                </div>
+                
+                <!-- Account Section -->
+                <div class="nav-divider"></div>
+                <a href="settings.html" class="nav-item active">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header class-header-bar">
+                <div class="header-left">
+                    <h1>System Settings</h1>
+                    <span class="date">Configure system preferences</span>
+                </div>
+                <div class="header-right">
+                    <div class="search-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="settingsSearch" placeholder="Search here...">
+                    </div>
+                    <div class="header-icons">
+                        <i class="fas fa-bell"></i>
+                        <div class="profile-info">
+                            <div class="profile-avatar css-avatar" data-initial=""></div>
+                            <div>
+                                <span class="profile-name" id="settingsAdminName">Admin User</span>
+                                <span class="profile-role">Admin</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-content">
+                <div class="settings-card">
+                    <h3><i class="fas fa-bell"></i> Notification Settings</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" checked>
+                            <span>Email notifications for new registrations</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" checked>
+                            <span>SMS notifications for attendance alerts</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Daily reports via email</span>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn-primary" onclick="saveNotificationSettings()">
+                            <i class="fas fa-save"></i> Save Notifications
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                    <div class="form-group">
+                        <label for="sessionTimeout">Session Timeout (minutes)</label>
+                        <select id="sessionTimeout">
+                            <option value="30">30 minutes</option>
+                            <option value="60" selected>1 hour</option>
+                            <option value="120">2 hours</option>
+                            <option value="240">4 hours</option>
+                        </select>
+                    </div>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" checked>
+                            <span>Require password change every 90 days</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Enable two-factor authentication</span>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn-primary" onclick="saveSecuritySettings()">
+                            <i class="fas fa-save"></i> Save Security
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/admin-profile-shared.js"></script>
+    <script src="../../assets/js/admin-dashboard.js"></script>
+    
+    <style>
+        /* Attendance Dropdown Styles */
+        .nav-dropdown {
+            position: relative;
+        }
+        
+        .nav-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        
+        .dropdown-arrow {
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-dropdown.open .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+        
+        .nav-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(252, 253, 252, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            margin-top: 4px;
+            box-shadow: 0 4px 12px rgba(13, 204, 99, 0.1);
+            z-index: 1000;
+        }
+        
+        .nav-dropdown.open .nav-dropdown-menu {
+            display: block;
+        }
+        
+        .nav-dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            color: rgba(39, 39, 39, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            margin: 4px;
+        }
+        
+        .nav-dropdown-item:hover {
+            background: #FF8C00;
+            color: #999;
+            transform: translateX(4px);
+        }
+        
+        .nav-dropdown-item i {
+            margin-right: 12px;
+            font-size: 14px;
+            width: 16px;
+        }
+    </style>
+    
+    <script>
+    function toggleAttendanceDropdown(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        const dropdown = event.currentTarget.closest('.nav-dropdown');
+        const isOpen = dropdown.classList.contains('open');
+        
+        // Close all other dropdowns
+        document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+        
+        // Toggle current dropdown
+        if (!isOpen) {
+            dropdown.classList.add('open');
+        }
+    }
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.nav-dropdown')) {
+            document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+        }
+    });
+    
+    function navigateToSection(sectionName) {
+        // Settings and Profile now have separate pages, handle other sections
+        if (sectionName === 'settings') {
+            // Already on settings page
+            return;
+        }
+        if (sectionName === 'profile') {
+            window.location.href = 'profile.html';
+            return;
+        }
+        // Store the target section in localStorage so admin dashboard can show it
+        localStorage.setItem('targetSection', sectionName);
+        // Navigate to admin dashboard - it will automatically show the correct section
+        window.location.href = 'admin-dashboard.html#' + sectionName;
+    }
+    
+    function logout() {
+        // Handle logout functionality
+        if (confirm('Are you sure you want to log out?')) {
+            localStorage.clear();
+            window.location.href = '../auth/login.html';
+        }
+    }
+    
+    function saveNotificationSettings() {
+        // Implement save functionality for notification settings
+        alert('Notification settings saved successfully!');
+    }
+    
+    function saveSecuritySettings() {
+        // Implement save functionality for security settings
+        alert('Security settings saved successfully!');
+    }
+    </script>
+</body>
+</html>

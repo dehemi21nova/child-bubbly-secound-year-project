@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Media Item - Bubby</title>
+<link rel="stylesheet" href="../../assets/css/admin-dashboard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+.main-content{margin-left:250px;padding:2rem;min-height:100vh;background:#f8fafc;}
+.media-detail{background:#fff;border-radius:16px;box-shadow:0 4px 20px -6px rgba(0,0,0,.08);padding:2rem;max-width:1200px;margin:0 auto;}
+.media-detail h1{font-size:1.8rem;margin:.2rem 0 .4rem;color:#222;font-weight:700;}
+.media-detail .meta{font-size:.8rem;font-weight:600;color:#777;letter-spacing:.5px;text-transform:uppercase;margin-bottom:1rem;}
+.media-detail p.description{line-height:1.55;font-size:.9rem;color:#444;margin-bottom:1.5rem;white-space:pre-wrap;}
+.media-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
+.media-grid figure{margin:0;position:relative;background:#fff;border:1px solid #eee;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;}
+.media-grid img, .media-grid video{width:100%;height:100%;object-fit:cover;}
+.badge-kind{position:absolute;top:.5rem;left:.5rem;background:rgba(0,0,0,.55);color:#fff;font-size:.6rem;padding:.25rem .45rem;border-radius:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+.folder-path{position:absolute;bottom:2rem;left:.5rem;right:.5rem;background:rgba(0,0,0,.7);color:#fff;font-size:.6rem;padding:.25rem .45rem;border-radius:6px;font-weight:500;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.file-name{position:absolute;bottom:.5rem;left:.5rem;right:.5rem;background:rgba(0,0,0,.7);color:#fff;font-size:.6rem;padding:.25rem .45rem;border-radius:6px;font-weight:500;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.delete-file-btn{position:absolute;top:.5rem;right:.5rem;background:rgba(220,53,69,.9);color:#fff;border:none;border-radius:50%;width:25px;height:25px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.6rem;opacity:0;transition:all .3s ease;z-index:10;}
+.media-grid figure:hover .delete-file-btn{opacity:1;}
+.delete-file-btn:hover{background:rgba(220,53,69,1);transform:scale(1.1);}
+.back-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#ff8c00;text-decoration:none;margin-bottom:1rem;}
+.back-link i{font-size:.9rem;}
+.empty-note{grid-column:1/-1;text-align:center;padding:2rem;color:#888;font-size:.85rem;}
+</style>
+<script src="../../assets/js/gallery-format.js"></script>
+</head>
+<body>
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <div class="logo"><h2><i class="fas fa-graduation-cap"></i> EduAdmin</h2></div>
+        <nav class="nav-menu">
+            <!-- Dashboard Section -->
+            <div class="nav-section">
+                <div class="nav-section-title">Dashboard</div>
+                <a href="admin-dashboard.html" class="nav-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('kids')">
+                    <i class="fas fa-child"></i>
+                    <span>Kids</span>
+                </a>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('teachers')">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Teachers</span>
+                </a>
+                <a href="class-management.html" class="nav-item">
+                    <i class="fas fa-school"></i>
+                    <span>Classes</span>
+                </a>
+            </div>
+
+            <!-- Management Section -->
+            <div class="nav-section">
+                <div class="nav-section-title">Management</div>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('attendance')">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('finance')">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>Finance</span>
+                </a>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('events')">
+                    <i class="fas fa-calendar"></i>
+                    <span>Events & Activities</span>
+                </a>
+                <a href="meal-management.html" class="nav-item">
+                    <i class="fas fa-utensils"></i>
+                    <span>Meal</span>
+                </a>
+                <a href="media-gallery.html" class="nav-item active">
+                    <i class="fas fa-images"></i>
+                    <span>Media & Gallery</span>
+                </a>
+            </div>
+
+            <!-- Communication Section -->
+            <div class="nav-section">
+                <div class="nav-section-title">Communication</div>
+                <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('messages')">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                </a>
+            </div>
+
+            <!-- Account Section -->
+            <div class="nav-divider"></div>
+            <a href="settings.html" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="../auth/login.html" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Log Out</span>
+            </a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <!-- Dashboard Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>Media Gallery</h1>
+                <span class="date" id="detailDate"></span>
+            </div>
+            <div class="header-right">
+                <div class="header-icons">
+                    <i class="fas fa-bell"></i>
+                    <div class="profile-info">
+                        <div class="profile-avatar css-avatar" data-initial="A">A</div>
+                        <div><span class="profile-name" id="mediaViewAdminName">Admin User</span><span class="profile-role">Admin</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="media-detail" id="mediaDetail">
+            <!-- Navigation & Actions Section -->
+            <div class="media-actions-header">
+                <a href="media-gallery.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Gallery</a>
+                
+                <div class="action-buttons-group">
+                    <button id="editBtn" class="action-btn btn-edit" title="Edit this media item">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button id="createNewBtn" class="action-btn btn-create" title="Create new media item">
+                        <i class="fas fa-plus"></i> Create New
+                    </button>
+                    <button id="selectAllBtn" class="action-btn btn-select" title="Select all files">
+                        <i class="fas fa-check-square"></i> Select All
+                    </button>
+                    <button id="deleteSelectedBtn" class="action-btn btn-delete" style="display: none;" title="Delete selected files">
+                        <i class="fas fa-trash"></i> Delete Selected
+                    </button>
+                    <span id="selectedCount" class="selection-counter"></span>
+                </div>
+            </div>
+
+            <!-- Media Details Section -->
+            <div class="media-info-container">
+                <div id="detailContent" class="media-content">
+                    <div class="loading-state">Loading media...</div>
+                </div>
+            </div>
+
+            <!-- Hidden File Input for Upload -->
+            <input type="file" id="fileUploadInput" multiple accept="image/*,video/*" style="display: none;">
+
+            <!-- Edit Form Section -->
+            <div id="editForm" class="edit-form-container" style="display: none;">
+                <div class="edit-form-card">
+                    <h2 class="edit-form-title">Edit Media Item</h2>
+                    <form id="mediaEditForm" class="edit-form">
+                        <div class="form-group">
+                            <label for="editTitle" class="form-label">Title *</label>
+                            <input type="text" id="editTitle" name="title" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editDescription" class="form-label">Description</label>
+                            <textarea id="editDescription" name="description" class="form-textarea" rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editUploadDate" class="form-label">Upload Date</label>
+                            <input type="date" id="editUploadDate" name="uploadDate" class="form-input">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="cancelEditBtn" class="form-btn btn-cancel">Cancel</button>
+                            <button type="submit" id="saveEditBtn" class="form-btn btn-save">Save Changes</button>
+                        </div>
+
+                        <div id="editStatus" class="edit-status-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <style>
+        /* Media Actions Header */
+        .media-actions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #f0f0f0;
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #FF8C00;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .back-link:hover {
+            color: #FFA726;
+            gap: 0.75rem;
+        }
+
+        .action-buttons-group {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .action-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+        }
+
+        .btn-edit:hover {
+            background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-create {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
+        }
+
+        .btn-create:hover {
+            background: linear-gradient(135deg, #1976D2 0%, #1565C0 100%);
+            box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-select {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(255, 152, 0, 0.2);
+        }
+
+        .btn-select:hover {
+            background: linear-gradient(135deg, #F57C00 0%, #E65100 100%);
+            box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FF5252 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.2);
+        }
+
+        .btn-delete:hover {
+            background: linear-gradient(135deg, #FF5252 0%, #FF3838 100%);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-delete-danger {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(108, 117, 125, 0.2);
+        }
+
+        .btn-delete-danger:hover {
+            background: linear-gradient(135deg, #5a6268 0%, #495057 100%);
+            box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .selection-counter {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.6rem 1rem;
+            background: #f5f5f5;
+            border-radius: 6px;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        /* Media Content Container */
+        .media-info-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+        .media-content {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .media-content h1 {
+            color: #222;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .media-content .meta {
+            color: #999;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .media-content .meta::before {
+            content: '📅';
+            font-size: 1rem;
+        }
+
+        .media-content .description {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 1rem 0 2rem;
+            padding: 1rem;
+            background: #f9f9f9;
+            border-left: 4px solid #FF8C00;
+            border-radius: 6px;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .file-figure {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .file-figure:hover {
+            border-color: #FF8C00;
+            box-shadow: 0 6px 16px rgba(255, 140, 0, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .file-figure img,
+        .file-figure video {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #f5f5f5;
+        }
+
+        .file-figure .file-checkbox {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 15;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .badge-kind {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: linear-gradient(135deg, #FF8C00 0%, #FFA726 100%);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(255, 140, 0, 0.3);
+            display: none;
+        }
+
+        .delete-file-btn {
+            position: absolute;
+            bottom: 0.75rem;
+            right: 0.75rem;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 12;
+        }
+
+        .file-figure:hover .delete-file-btn {
+            opacity: 1;
+        }
+
+        .delete-file-btn:hover {
+            background: #c82333;
+            transform: scale(1.1);
+        }
+
+        .folder-path {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 1rem 0.75rem 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        .file-name {
+            padding: 0.75rem;
+            background: white;
+            color: #333;
+            font-size: 0.85rem;
+            font-weight: 600;
+            word-break: break-word;
+            border-top: 1px solid #f0f0f0;
+            white-space: normal;
+            display: none;
+        }
+
+        .empty-note {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .loading-state {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+        }
+
+        /* Edit Form Styles */
+        .edit-form-container {
+            margin-top: 2rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .edit-form-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 2px solid #f0f0f0;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .edit-form-title {
+            color: #222;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .edit-form-title::before {
+            content: '✎';
+            color: #FF8C00;
+            font-size: 1.3rem;
+        }
+
+        .edit-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            color: #333;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-input,
+        .form-textarea {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #FF8C00;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+
+        .form-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-cancel {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-cancel:hover {
+            background: #d0d0d0;
+            transform: translateY(-2px);
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+        }
+
+        .btn-save:hover {
+            background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .edit-status-message {
+            margin-top: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            min-height: 24px;
+        }
+
+        .edit-status-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .edit-status-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .media-actions-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .action-buttons-group {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .media-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+
+            .edit-form-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</div>
+<script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/admin-profile-shared.js"></script>
+<script>
+const API_BASE = window.API_BASE_URL || window.location.origin;
+let currentMediaId = null;
+let selectedFiles = new Set();
+let currentMediaData = null;
+
+function qs(p){return new URLSearchParams(location.search).get(p);} 
+function fmtDate(d){return new Date(d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});} 
+async function loadDetail(){
+  const id = qs('id');
+  if(!id){document.getElementById('detailContent').innerHTML='<p>Missing media id.</p>';return;}
+  currentMediaId = id;
+  try{const r=await fetch(`${API_BASE}/api/media/${id}`, {headers:{Authorization:'Bearer '+localStorage.getItem('token')}});const j=await r.json();if(!j.success) throw new Error(); const m=j.data; currentMediaData = m; document.getElementById('detailDate').textContent=fmtDate(m.uploadDate||m.createdAt); render(m);}catch(e){document.getElementById('detailContent').innerHTML='<p>Failed to load media item.</p>'}
+}
+function render(m){
+  const d=document.getElementById('detailContent');
+  const filesHtml = m.files && m.files.length ? 
+    m.files.map((f, index) => {
+      const folderInfo = f.folderPath ? `<div class="folder-path">📁 ${galleryEscape(f.folderPath)}</div>` : '';
+      return `<figure data-file-index="${index}" class="file-figure">
+        <input type="checkbox" class="file-checkbox" data-file-index="${index}" style="position:absolute;top:0.5rem;left:0.5rem;z-index:15;">
+        ${f.kind==='video'?`<video controls src='${galleryEscape(f.url)}'></video>`:`<img src='${galleryEscape(f.url)}' alt='${galleryEscape(m.title)}'>`}
+        <div class='badge-kind'>${f.kind}</div>
+        <button class="delete-file-btn" onclick="deleteFile('${m._id}', ${index})" title="Delete this file">
+          <i class="fas fa-trash"></i>
+        </button>
+        ${folderInfo}
+        <div class="file-name">${galleryEscape(f.filename)}</div>
+      </figure>`;
+    }).join('') : 
+    '<div class="empty-note">No files available</div>';
+  
+  d.innerHTML = `<h1>${galleryEscape(m.title)}</h1><div class="meta">${new Date(m.uploadDate||m.createdAt).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})}</div><p class="description">${galleryEscape(m.description||'')}</p><div class="media-grid">${filesHtml}</div>`;
+  
+  // Add event listeners for checkboxes
+  setupBulkSelection();
+}
+
+async function deleteFile(mediaId, fileIndex) {
+  if (!confirm('Are you sure you want to delete this file? This action cannot be undone.')) {
+    return;
+  }
+  
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch(`${API_BASE}/api/media/${mediaId}/files/${fileIndex}`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+      }
+    });
+    
+    if (response.status === 401 || response.status === 403) {
+      alert('Unauthorized. Please login as admin first.');
+      return;
+    }
+    
+    const result = await response.json();
+    if (result.success) {
+      // Remove the file from the UI
+      const fileElement = document.querySelector(`[data-file-index="${fileIndex}"]`);
+      if (fileElement) {
+        fileElement.remove();
+      }
+      
+      // If no files left, show empty message
+      const remainingFiles = document.querySelectorAll('.media-grid figure');
+      if (remainingFiles.length === 0) {
+        document.querySelector('.media-grid').innerHTML = '<div class="empty-note">No files available</div>';
+      }
+      
+      alert('File deleted successfully');
+    } else {
+      alert('Failed to delete file: ' + (result.message || 'Unknown error'));
+    }
+  } catch (error) {
+    console.error('Delete file error:', error);
+    alert('Failed to delete file. Please try again.');
+  }
+}
+
+function setupBulkSelection() {
+  const selectAllBtn = document.getElementById('selectAllBtn');
+  const deleteSelectedBtn = document.getElementById('deleteSelectedBtn');
+  const selectedCount = document.getElementById('selectedCount');
+  
+  // Clear previous selections
+  selectedFiles.clear();
+  updateUI();
+  
+  // Select All button
+  selectAllBtn.addEventListener('click', () => {
+    const checkboxes = document.querySelectorAll('.file-checkbox');
+    const allSelected = Array.from(checkboxes).every(cb => cb.checked);
+    
+    checkboxes.forEach(cb => {
+      cb.checked = !allSelected;
+      if (cb.checked) {
+        selectedFiles.add(parseInt(cb.dataset.fileIndex));
+      } else {
+        selectedFiles.delete(parseInt(cb.dataset.fileIndex));
+      }
+    });
+    
+    selectAllBtn.innerHTML = allSelected ? 
+      '<i class="fas fa-check-square"></i> Select All' : 
+      '<i class="fas fa-square"></i> Deselect All';
+    
+    updateUI();
+  });
+  
+  // Delete Selected button
+  deleteSelectedBtn.addEventListener('click', async () => {
+    if (selectedFiles.size === 0) return;
+    
+    if (!confirm(`Are you sure you want to delete ${selectedFiles.size} selected file(s)? This action cannot be undone.`)) {
+      return;
+    }
+    
+    try {
+      const token = localStorage.getItem('token');
+      const sortedIndices = Array.from(selectedFiles).sort((a, b) => b - a); // Delete from highest index first
+      
+      for (const fileIndex of sortedIndices) {
+        const response = await fetch(`${API_BASE}/api/media/${currentMediaId}/files/${fileIndex}`, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+          }
+        });
+        
+        if (!response.ok) {
+          throw new Error(`Failed to delete file at index ${fileIndex}`);
+        }
+      }
+      
+      // Reload the page to show updated content
+      location.reload();
+    } catch (error) {
+      console.error('Bulk delete error:', error);
+      alert('Failed to delete selected files. Please try again.');
+    }
+  });
+  
+  // Individual checkbox change
+  document.addEventListener('change', (e) => {
+    if (e.target.classList.contains('file-checkbox')) {
+      const fileIndex = parseInt(e.target.dataset.fileIndex);
+      if (e.target.checked) {
+        selectedFiles.add(fileIndex);
+      } else {
+        selectedFiles.delete(fileIndex);
+      }
+      updateUI();
+    }
+  });
+  
+  function updateUI() {
+    const checkboxes = document.querySelectorAll('.file-checkbox');
+    const allSelected = checkboxes.length > 0 && Array.from(checkboxes).every(cb => cb.checked);
+    const someSelected = selectedFiles.size > 0;
+    
+    selectAllBtn.innerHTML = allSelected ? 
+      '<i class="fas fa-square"></i> Deselect All' : 
+      '<i class="fas fa-check-square"></i> Select All';
+    
+    deleteSelectedBtn.style.display = someSelected ? 'block' : 'none';
+    selectedCount.textContent = someSelected ? `${selectedFiles.size} file(s) selected` : '';
+  }
+}
+
+async function deleteMediaItem() {
+  if (!confirm('Are you sure you want to delete this entire media item? This action cannot be undone.')) {
+    return;
+  }
+  
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch(`${API_BASE}/api/media/${currentMediaId}`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+      }
+    });
+    
+    if (response.status === 401 || response.status === 403) {
+      alert('Unauthorized. Please login as admin first.');
+      return;
+    }
+    
+    const result = await response.json();
+    if (result.success) {
+      alert('Media item deleted successfully');
+      // Redirect back to gallery
+      window.location.href = 'media-gallery.html';
+    } else {
+      alert('Failed to delete media item: ' + (result.message || 'Unknown error'));
+    }
+  } catch (error) {
+    console.error('Delete media item error:', error);
+    alert('Failed to delete media item. Please try again.');
+  }
+}
+
+function showEditForm() {
+  if (!currentMediaData) return;
+  
+  // Populate form with current data
+  document.getElementById('editTitle').value = currentMediaData.title || '';
+  document.getElementById('editDescription').value = currentMediaData.description || '';
+  document.getElementById('editUploadDate').value = currentMediaData.uploadDate ? 
+    new Date(currentMediaData.uploadDate).toISOString().split('T')[0] : '';
+  
+  // Show edit form
+  document.getElementById('editForm').style.display = 'block';
+  
+  // Scroll to edit form
+  document.getElementById('editForm').scrollIntoView({ behavior: 'smooth' });
+}
+
+function hideEditForm() {
+  document.getElementById('editForm').style.display = 'none';
+  document.getElementById('editStatus').textContent = '';
+}
+
+async function saveMediaChanges() {
+  const title = document.getElementById('editTitle').value.trim();
+  const description = document.getElementById('editDescription').value.trim();
+  const uploadDate = document.getElementById('editUploadDate').value;
+  
+  if (!title) {
+    const statusEl = document.getElementById('editStatus');
+    statusEl.className = 'edit-status-message error';
+    statusEl.textContent = '✗ Title is required';
+    return;
+  }
+  
+  try {
+    const token = localStorage.getItem('token');
+    const response = await fetch(`${API_BASE}/api/media/${currentMediaId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+      },
+      body: JSON.stringify({
+        title,
+        description,
+        uploadDate
+      })
+    });
+    
+    if (response.status === 401 || response.status === 403) {
+      alert('Unauthorized. Please login as admin first.');
+      return;
+    }
+    
+    const result = await response.json();
+    if (result.success) {
+      // Update current media data
+      currentMediaData = result.data;
+      
+      // Update the display immediately
+      document.getElementById('detailDate').textContent = fmtDate(result.data.uploadDate || result.data.createdAt);
+      render(result.data);
+      
+      // Hide edit form
+      hideEditForm();
+      
+      // Show success message
+      const statusEl = document.getElementById('editStatus');
+      statusEl.className = 'edit-status-message success';
+      statusEl.textContent = '✓ Media item updated successfully';
+      setTimeout(() => {
+        statusEl.className = 'edit-status-message';
+        statusEl.textContent = '';
+      }, 3000);
+    } else {
+      const statusEl = document.getElementById('editStatus');
+      statusEl.className = 'edit-status-message error';
+      statusEl.textContent = '✗ Failed to update: ' + (result.message || 'Unknown error');
+    }
+  } catch (error) {
+    console.error('Update media item error:', error);
+    const statusEl = document.getElementById('editStatus');
+    statusEl.className = 'edit-status-message error';
+    statusEl.textContent = '✗ Failed to update media item. Please try again.';
+  }
+}
+
+// Add event listeners
+document.addEventListener('DOMContentLoaded', () => {
+  // Edit button
+  document.getElementById('editBtn').addEventListener('click', showEditForm);
+  
+  // Create new button - Open file picker
+  document.getElementById('createNewBtn').addEventListener('click', () => {
+    document.getElementById('fileUploadInput').click();
+  });
+  
+  // File upload input change handler
+  document.getElementById('fileUploadInput').addEventListener('change', async (e) => {
+    const files = e.target.files;
+    if (files.length === 0) return;
+    
+    await uploadFiles(files);
+    
+    // Reset input for future uploads
+    e.target.value = '';
+  });
+  
+  // Cancel edit button
+  document.getElementById('cancelEditBtn').addEventListener('click', hideEditForm);
+  
+  // Save edit form
+  document.getElementById('mediaEditForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    saveMediaChanges();
+  });
+});
+
+async function uploadFiles(files) {
+  if (!currentMediaId) {
+    alert('Please select a media item first to add files to it.');
+    return;
+  }
+  
+  const statusEl = document.getElementById('editStatus');
+  
+  try {
+    const token = localStorage.getItem('token');
+    const formData = new FormData();
+    
+    // Add all selected files
+    for (let i = 0; i < files.length; i++) {
+      formData.append('files', files[i]);
+    }
+    
+    // Show uploading status
+    statusEl.className = 'edit-status-message';
+    statusEl.textContent = `⏳ Uploading ${files.length} file(s)...`;
+    
+    const response = await fetch(`${API_BASE}/api/media/${currentMediaId}/files`, {
+      method: 'POST',
+      headers: {
+        ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+      },
+      body: formData
+    });
+    
+    if (response.status === 401 || response.status === 403) {
+      statusEl.className = 'edit-status-message error';
+      statusEl.textContent = '✗ Unauthorized. Please login as admin first.';
+      return;
+    }
+    
+    const result = await response.json();
+    
+    if (result.success) {
+      statusEl.className = 'edit-status-message success';
+      statusEl.textContent = `✓ Successfully uploaded ${files.length} file(s)!`;
+      
+      // Reload the media detail to show new files
+      setTimeout(() => {
+        loadDetail();
+      }, 1500);
+    } else {
+      statusEl.className = 'edit-status-message error';
+      statusEl.textContent = '✗ Upload failed: ' + (result.message || 'Unknown error');
+    }
+  } catch (error) {
+    console.error('Upload error:', error);
+    statusEl.className = 'edit-status-message error';
+    statusEl.textContent = '✗ Failed to upload files. Please try again.';
+  }
+}
+
+loadDetail();
+</script>
+</body>
+</html>

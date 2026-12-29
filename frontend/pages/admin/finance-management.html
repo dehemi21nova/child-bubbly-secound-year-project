@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Finance Management - Admin Dashboard</title>
+    <link rel="stylesheet" href="../../assets/css/admin-dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/finance-management-enhanced.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="finance-management-page">
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-home"></i> Dashboard</h2>
+            </div>
+            <nav class="nav-menu">
+                <!-- Quick Access Section -->
+                <div class="nav-section">
+                    <a href="admin-dashboard.html" class="nav-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="admin-dashboard.html#inactive-users" class="nav-item">
+                        <i class="fas fa-user-slash"></i>
+                        <span>Inactive Users</span>
+                    </a>
+                    <a href="admin-dashboard.html#kids" class="nav-item">
+                        <i class="fas fa-child"></i>
+                        <span>Kids</span>
+                    </a>
+                    <a href="admin-dashboard.html#teachers" class="nav-item">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Teachers</span>
+                    </a>
+                    <a href="class-management.html" class="nav-item">
+                        <i class="fas fa-school"></i>
+                        <span>Classes</span>
+                    </a>
+                </div>
+                
+                <!-- Management Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <div class="nav-dropdown">
+                        <a href="#" class="nav-item nav-dropdown-toggle" onclick="toggleAttendanceDropdown(event)">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Attendance</span>
+                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </a>
+                        <div class="nav-dropdown-menu" id="attendanceDropdown">
+                            <a href="student-attendance.html" class="nav-dropdown-item">
+                                <i class="fas fa-users"></i>
+                                <span>Student Attendance</span>
+                            </a>
+                            <a href="teacher-attendance.html" class="nav-dropdown-item">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Teacher Attendance</span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="finance-management.html" class="nav-item active">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Finance</span>
+                    </a>
+                    <a href="event-activity-management.html" class="nav-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>Events & Activities</span>
+                    </a>
+                    <a href="meal-management.html" class="nav-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Meal</span>
+                    </a>
+                    <a href="media-gallery.html" class="nav-item">
+                        <i class="fas fa-images"></i>
+                        <span>Media & Gallery</span>
+                    </a>
+                </div>
+                
+                <!-- Communication Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <a href="../chat/student-teacher-chat.html" class="nav-item">
+                        <i class="fas fa-comments"></i>
+                        <span>Chat</span>
+                    </a>
+                </div>
+                
+                <!-- Account Section -->
+                <div class="nav-divider"></div>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item" onclick="event.preventDefault(); event.stopPropagation(); logout();">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+                </a>
+            </nav>
+        </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>Finance Management</h1>
+                <span class="date">Track and manage student fee payments</span>
+            </div>
+            <div class="header-right">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search student name or ID..." id="financeSearch">
+                </div>
+                <div class="header-icons">
+                    <i class="fas fa-bell"></i>
+                    <div class="profile-info">
+                        <div class="profile-avatar css-avatar" data-initial=""></div>
+                        <div>
+                            <span class="profile-name" id="financeAdminName">Admin User</span>
+                            <span class="profile-role">Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters & Quick Actions Bar -->
+        <div class="filters-section">
+            <div class="filters-row">
+                <div class="filter-group">
+                    <label for="classFilter"><i class="fas fa-school"></i> Class *</label>
+                    <select id="classFilter" class="form-select" required>
+                        <option value="">Select Class</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="monthYearFilter"><i class="fas fa-calendar"></i> Month & Year</label>
+                    <input type="month" id="monthYearFilter" class="form-control">
+                </div>
+
+                <div class="filter-group">
+                    <label for="statusFilter"><i class="fas fa-filter"></i> Status</label>
+                    <select id="statusFilter" class="form-select">
+                        <option value="">All Students</option>
+                        <option value="paid">✓ Paid Only</option>
+                        <option value="partial">◐ Partial Payment</option>
+                        <option value="unpaid">✗ Unpaid Only</option>
+                    </select>
+                </div>
+
+                <div class="filter-group action-group">
+                    <button id="applyFiltersBtn" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Apply Filters
+                    </button>
+                    <button id="resetFiltersBtn" class="btn btn-outline">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Actions Bar -->
+            <div class="quick-actions-bar">
+                <button id="initializeMonthlyBtn" class="btn btn-success btn-sm">
+                    <i class="fas fa-plus-circle"></i> Initialize Monthly Records
+                </button>
+                <button id="generateReportBtn" class="btn btn-info btn-sm">
+                    <i class="fas fa-file-pdf"></i> Generate Report
+                </button>
+                <button id="exportCsvBtn" class="btn btn-outline btn-sm">
+                    <i class="fas fa-download"></i> Export CSV
+                </button>
+            </div>
+        </div>
+
+        <!-- Summary Statistics Cards - Enhanced -->
+        <div class="summary-cards-grid" id="summaryCardsContainer">
+            <div class="summary-card">
+                <div class="card-icon total"><i class="fas fa-users"></i></div>
+                <div class="card-content">
+                    <div class="card-value" id="totalStudentsCount">0</div>
+                    <div class="card-label">Total Students</div>
+                    <div class="card-meta" id="totalStudentsMeta">No data</div>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon paid"><i class="fas fa-check-circle"></i></div>
+                <div class="card-content">
+                    <div class="card-value" id="paidStudentsCount">0</div>
+                    <div class="card-label">Paid Students</div>
+                    <div class="card-meta" id="paidPercentage">0%</div>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon partial"><i class="fas fa-hourglass-half"></i></div>
+                <div class="card-content">
+                    <div class="card-value" id="partialStudentsCount">0</div>
+                    <div class="card-label">Partial Payment</div>
+                    <div class="card-meta" id="partialPercentage">0%</div>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon unpaid"><i class="fas fa-times-circle"></i></div>
+                <div class="card-content">
+                    <div class="card-value" id="unpaidStudentsCount">0</div>
+                    <div class="card-label">Unpaid Students</div>
+                    <div class="card-meta" id="unpaidPercentage">0%</div>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon collected"><i class="fas fa-coins"></i></div>
+                <div class="card-content">
+                    <div class="card-value currency" id="totalCollected">₦0</div>
+                    <div class="card-label">Total Collected</div>
+                    <div class="card-meta" id="collectionRate">0% collected</div>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon pending"><i class="fas fa-exclamation-circle"></i></div>
+                <div class="card-content">
+                    <div class="card-value currency" id="totalPending">₦0</div>
+                    <div class="card-label">Total Pending</div>
+                    <div class="card-meta" id="pendingCount">0 students owe</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Batch Operations Section -->
+        <div class="batch-operations-section" id="batchOpsSection" style="display: none;">
+            <div class="batch-info">
+                <i class="fas fa-info-circle"></i>
+                <span id="selectedCount">0 students selected</span>
+            </div>
+            <div class="batch-buttons">
+                <button class="btn btn-success btn-sm" id="markAllPaidBtn">
+                    <i class="fas fa-check"></i> Mark Selected as Paid
+                </button>
+                <button class="btn btn-warning btn-sm" id="markAllPartialBtn">
+                    <i class="fas fa-hourglass-half"></i> Mark Selected as Partial
+                </button>
+                <button class="btn btn-danger btn-sm" id="markAllUnpaidBtn">
+                    <i class="fas fa-times"></i> Mark Selected as Unpaid
+                </button>
+                <button class="btn btn-outline btn-sm" id="clearSelectionBtn">
+                    <i class="fas fa-ban"></i> Clear Selection
+                </button>
+            </div>
+        </div>
+
+        <!-- Finance Records Table -->
+        <div class="finance-table-section">
+            <div class="table-header">
+                <div class="header-left">
+                    <h3><i class="fas fa-table"></i> Student Finance Records</h3>
+                    <span class="record-count" id="recordCount">0 records found</span>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="financeSearch" placeholder="Search by name, ID, or email..." class="search-input">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon"><i class="fas fa-inbox"></i></div>
+                <div class="empty-title">No students found</div>
+                <div class="empty-description">Select a class and month to view student finance records</div>
+            </div>
+
+            <!-- Table Wrapper -->
+            <div class="table-responsive" id="tableWrapper" style="display: none;">
+                <table class="finance-table">
+                    <thead>
+                        <tr>
+                            <th class="checkbox-col">
+                                <input type="checkbox" id="selectAllCheckbox" title="Select all students on this page">
+                            </th>
+                            <th class="sortable" data-sort="name">
+                                <span>Student Name</span>
+                                <i class="fas fa-sort"></i>
+                            </th>
+                            <th class="sortable" data-sort="studentId">
+                                <span>Student ID</span>
+                                <i class="fas fa-sort"></i>
+                            </th>
+                            <th class="sortable" data-sort="email">
+                                <span>Email</span>
+                                <i class="fas fa-sort"></i>
+                            </th>
+                            <th class="amount-col" data-sort="amount">
+                                <span>Fee Amount</span>
+                                <i class="fas fa-sort"></i>
+                            </th>
+                            <th class="amount-col" data-sort="paidAmount">
+                                <span>Paid</span>
+                                <i class="fas fa-sort"></i>
+                            </th>
+                            <th class="amount-col" data-sort="pendingAmount">
+                                <span>Pending</span>
+                                <i class="fas fa-sort"></i>
+                            </th>
+                            <th class="status-col" data-sort="status">
+                                <span>Status</span>
+                                <i class="fas fa-sort"></i>
+                            </th>
+                            <th class="actions-col">
+                                <span>Actions</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="financeTableBody">
+                        <!-- Dynamic content will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="table-pagination" id="paginationContainer" style="display: none;">
+                <div class="pagination-info">
+                    <span id="pageInfo">Page 1 of 1</span>
+                    <span id="totalRecordsInfo">0 total records</span>
+                </div>
+                <div class="pagination-controls">
+                    <button id="prevPageBtn" class="btn btn-outline btn-sm" disabled>
+                        <i class="fas fa-chevron-left"></i> Previous
+                    </button>
+                    <div class="page-numbers" id="pageNumbers"></div>
+                    <button id="nextPageBtn" class="btn btn-outline btn-sm" disabled>
+                        Next <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2><i class="fas fa-credit-card"></i> Mark Payment</h2>
+                <button class="modal-close" id="paymentModalClose">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Student Info Cards -->
+                <div class="info-cards-grid">
+                    <div class="info-card">
+                        <div class="info-label">Student Name</div>
+                        <div class="info-value" id="paymentModalStudentName">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Student ID</div>
+                        <div class="info-value" id="paymentModalStudentId">-</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Email</div>
+                        <div class="info-value" id="paymentModalStudentEmail">-</div>
+                    </div>
+                    <div class="info-card highlight">
+                        <div class="info-label">Total Fee</div>
+                        <div class="info-value currency" id="paymentModalFeeAmount">₦0</div>
+                    </div>
+                </div>
+
+                <!-- Payment Summary -->
+                <div class="payment-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Already Paid:</span>
+                        <span class="summary-value paid" id="paymentModalAlreadyPaid">₦0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Still Pending:</span>
+                        <span class="summary-value pending" id="paymentModalStillPending">₦0</span>
+                    </div>
+                </div>
+
+                <input type="hidden" id="financeId">
+
+                <!-- Payment Form -->
+                <div class="form-group">
+                    <label for="paidAmount">Amount to Mark as Paid *</label>
+                    <div class="input-group">
+                        <span class="currency-symbol">₦</span>
+                        <input type="number" id="paidAmount" class="form-control" min="0" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <small class="form-text" id="amountValidation"></small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="paymentDate">Payment Date *</label>
+                        <input type="date" id="paymentDate" class="form-control" required>
+                    </div>
+                    <div class="form-group flex-1">
+                        <label for="paymentMethod">Payment Method *</label>
+                        <select id="paymentMethod" class="form-select" required>
+                            <option value="">Select Method</option>
+                            <option value="cash">💵 Cash</option>
+                            <option value="cheque">📋 Cheque</option>
+                            <option value="bank-transfer">🏦 Bank Transfer</option>
+                            <option value="online">💳 Online Payment</option>
+                            <option value="other">📌 Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionId">Transaction ID / Reference Number</label>
+                    <input type="text" id="transactionId" class="form-control" placeholder="e.g., TXN123456 or Cheque #">
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentNotes">Additional Notes</label>
+                    <textarea id="paymentNotes" class="form-control" rows="3" placeholder="Add any notes about this payment..."></textarea>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="paymentModalCancel">Cancel</button>
+                <button class="btn btn-primary" id="markPaymentSubmit">
+                    <i class="fas fa-check-circle"></i> Mark Payment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialize Monthly Records Modal -->
+    <div id="initializeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus-circle"></i> Initialize Monthly Finance Records</h2>
+                <button class="modal-close" id="initializeModalClose">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="info-box info-primary">
+                    <i class="fas fa-info-circle"></i>
+                    <span>This will create finance records for all active students in the selected class for the specified month.</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="initClassFilter">Select Class *</label>
+                        <select id="initClassFilter" class="form-select" required>
+                            <option value="">Loading classes...</option>
+                        </select>
+                    </div>
+                    <div class="form-group flex-1">
+                        <label for="initMonthFilter">Month *</label>
+                        <input type="month" id="initMonthFilter" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="initFeePerStudent">Fee Per Student (₦) *</label>
+                    <div class="input-group">
+                        <span class="currency-symbol">₦</span>
+                        <input type="number" id="initFeePerStudent" class="form-control" min="0" step="100" value="2000" placeholder="0" required>
+                    </div>
+                </div>
+
+                <div class="info-box info-success">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="initEstimate"></span>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="initializeModalCancel">Cancel</button>
+                <button class="btn btn-success" id="initializeSubmit">
+                    <i class="fas fa-plus"></i> Create Records
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Student Details Modal -->
+    <div id="studentDetailsModal" class="modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-circle"></i> Student Finance Details</h2>
+                <button class="modal-close" id="studentDetailsModalClose">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="student-details-grid">
+                    <div class="detail-section">
+                        <h4>Personal Information</h4>
+                        <div class="detail-row">
+                            <span class="detail-label">Name:</span>
+                            <span class="detail-value" id="detailStudentName">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Student ID:</span>
+                            <span class="detail-value" id="detailStudentId">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Email:</span>
+                            <span class="detail-value" id="detailStudentEmail">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Class:</span>
+                            <span class="detail-value" id="detailStudentClass">-</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Payment Status</h4>
+                        <div class="detail-row">
+                            <span class="detail-label">Total Fee:</span>
+                            <span class="detail-value currency" id="detailTotalFee">₦0</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Amount Paid:</span>
+                            <span class="detail-value currency paid" id="detailAmountPaid">₦0</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Amount Pending:</span>
+                            <span class="detail-value currency pending" id="detailAmountPending">₦0</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Status:</span>
+                            <span class="detail-value badge" id="detailStatus">-</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Payment History</h4>
+                        <div id="paymentHistoryContainer">
+                            <p style="color: #6b7280; font-size: 0.875rem;">No payment history available</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="editPaymentFromDetails">
+                    <i class="fas fa-edit"></i> Mark Payment
+                </button>
+                <button class="btn btn-outline" id="studentDetailsModalCancel">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/finance-management-enhanced.js"></script>
+    <script src="../../assets/js/admin-profile-shared.js"></script>
+
+    <style>
+        /* Attendance Dropdown Styles */
+        .nav-dropdown {
+            position: relative;
+        }
+        
+        .nav-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        
+        .dropdown-arrow {
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-dropdown.open .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+        
+        .nav-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(252, 253, 252, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            margin-top: 4px;
+            box-shadow: 0 4px 12px rgba(13, 204, 99, 0.1);
+            z-index: 1000;
+        }
+        
+        .nav-dropdown.open .nav-dropdown-menu {
+            display: block;
+        }
+        
+        .nav-dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            color: rgba(39, 39, 39, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            margin: 4px;
+        }
+        
+        .nav-dropdown-item:hover {
+            background: #FF8C00;
+            color: #999;
+            transform: translateX(4px);
+        }
+        
+        .nav-dropdown-item i {
+            margin-right: 12px;
+            font-size: 14px;
+            width: 16px;
+        }
+    </style>
+
+    <script>
+        function toggleAttendanceDropdown(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            const dropdown = event.currentTarget.closest('.nav-dropdown');
+            const isOpen = dropdown.classList.contains('open');
+            
+            // Close all other dropdowns
+            document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            
+            // Toggle current dropdown
+            if (!isOpen) {
+                dropdown.classList.add('open');
+            }
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('userData');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('user');
+            window.location.href = '../../login.html';
+        }
+    </script>
+</body>
+</html>

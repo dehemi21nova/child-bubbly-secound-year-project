@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher LMS - KinderConnect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/teacher-dashboard.css">
+  <link rel="stylesheet" href="../../assets/css/teacher-lms.css">
+  <style>
+    /* Gallery Header Styles */
+    :root {
+      --primary-color: #FF8C00;
+      --primary-hover: #FF7A00;
+    }
+
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding: 1rem 0;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .back-button:hover {
+      background: var(--primary-hover);
+      transform: scale(1.05);
+    }
+
+    .gallery-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2d3748;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body class="teacher-lms-page" style="padding: 0px;">
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <!-- Left side with logo and brand -->
+      <div class="header-left">
+        <div class="brand" aria-label="Bubbly brand">
+          <a href="../../index.html" class="logo" title="Bubbly Home">
+            <img src="../../../Images/Bubbly copy.png" alt="Bubbly logo" class="logo-img" />
+          </a>
+          <div class="brand-text">
+            <h1 class="brand-title">Bubbly</h1>
+            <span class="brand-subtitle">Kids Learning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center navigation -->
+      <nav class="main-nav">
+        <a href="./teacher-dashboard.html" class="nav-link">Home</a>
+        <a href="./teacher-lms.html" class="nav-link active">Academic Activity</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link dropdown-toggle">Attendance <i class="fas fa-chevron-down"></i></a>
+          <div class="dropdown-menu">
+            <a href="my-attendance.html" class="dropdown-item">My Attendance</a>
+            <a href="teacher-student-attendance.html" class="dropdown-item">Student Attendance</a>
+          </div>
+        </div>
+        <a href="../chat/student-teacher-chat.html" class="nav-link">Chat</a>
+      </nav>
+
+      <!-- Right side actions -->
+      <div class="header-actions">
+        <div class="search-container">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search here..." aria-label="Search" id="globalSearch">
+        </div>
+        <button class="icon-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+        <div class="profile-pop" onclick="window.location.href='teacher-profile-improved.html'" title="Edit Profile">
+          <!-- Use a local image as default to avoid network issues with external placeholders -->
+          <img id="profileAvatar" src="../../../Images/logo.jpg" alt="avatar">
+          <div class="profile-info-text">
+            <div class="profile-id-class">
+              <span id="teacherId">ID: --</span>
+              <span id="teacherClass">Class: --</span>
+            </div>
+            <div class="profile-name" id="userName">Teacher</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="page-container">
+    <!-- Standardized Header -->
+    <div class="gallery-header">
+      <a href="teacher-dashboard.html" class="back-button" title="Back to home">
+        <i class="fas fa-arrow-left"></i>
+      </a>
+      <h1>Academic Activity</h1>
+    </div>
+
+    <!-- Create Lesson Section -->
+    <div class="card-section">
+      <h2 class="section-title">
+        <i class="fas fa-plus-circle"></i>
+        Create New Lesson
+      </h2>
+      <form id="createLessonForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>
+              <i class="fas fa-heading"></i>
+              Lesson Title
+            </label>
+            <input type="text" id="lessonTitle" placeholder="Enter lesson title" required />
+          </div>
+          <div class="form-group">
+            <label>
+              <i class="fas fa-users"></i>
+              Select Class
+            </label>
+            <select id="classSelect" required>
+              <option value="">Loading classes...</option>
+            </select>
+            <small class="form-help" style="color: #666; font-size: 0.8rem; margin-top: 4px; display: block;">
+              If no classes appear, please contact your administrator to assign you to a class.
+            </small>
+          </div>
+          <div class="form-group">
+            <label>
+              <i class="fas fa-calendar-alt"></i>
+              Due Date (Optional)
+            </label>
+            <input type="date" id="dueDate" />
+          </div>
+          <div class="form-group">
+            <label>
+              <i class="fas fa-file-pdf"></i>
+              Upload PDF
+            </label>
+            <div class="file-input-wrapper">
+              <label for="lessonPdf" class="file-input-label">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>Choose PDF file</span>
+              </label>
+              <input type="file" id="lessonPdf" accept="application/pdf" required />
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label>
+              <i class="fas fa-align-left"></i>
+              Description (Optional)
+            </label>
+            <textarea id="lessonDesc" placeholder="Add a brief description..." rows="3"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-upload"></i>
+          Upload Lesson
+        </button>
+        <div class="message-alert" id="createLessonMsg">
+          <i class="fas fa-check-circle"></i>
+          <span></span>
+        </div>
+      </form>
+    </div>
+
+    <!-- My Lessons Section -->
+    <div class="card-section">
+      <h2 class="section-title">
+        <i class="fas fa-book-open"></i>
+        My Lessons
+      </h2>
+      <div id="lessonsList">
+        <div class="loading-state">
+          <div class="loading-spinner"></div>
+          <p>Loading lessons...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submissions Section -->
+    <div class="card-section">
+      <h2 class="section-title">
+        <i class="fas fa-clipboard-check"></i>
+        Student Submissions
+      </h2>
+      <div class="form-group" style="margin-bottom: 20px;">
+        <label>
+          <i class="fas fa-filter"></i>
+          Filter by Lesson
+        </label>
+        <select id="submissionLessonSelect">
+          <option value="">Choose a lesson to view submissions</option>
+        </select>
+      </div>
+      <div id="submissionsList">
+        <div class="empty-state">
+          <i class="fas fa-inbox"></i>
+          <p>Select a lesson to view submissions</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/teacher-lms.js"></script>
+  <script src="../../assets/js/teacher-dashboard.js?v=202510222100"></script>
+
+</body>
+
+</html>

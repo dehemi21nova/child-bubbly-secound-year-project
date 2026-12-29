@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Student Dashboard</title>
+    <link rel="stylesheet" href="../../assets/css/teacher-dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/gallery.css">
+
+<script src="../../assets/js/gallery-format.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <!-- Left side with logo and brand -->
+            <div class="header-left">
+                <div class="brand" aria-label="Bubbly brand">
+                    <a href="../../index.html" class="logo" title="Bubbly Home">
+                        <img src="../../../Images/Bubbly copy.png" alt="Bubbly logo" class="logo-img" />
+                    </a>
+                    <div class="brand-text">
+                        <h1 class="brand-title">Bubbly</h1>
+                        <span class="brand-subtitle">Kids Learning</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center navigation -->
+            <nav class="main-nav">
+                <a href="student-dashboard.html" class="nav-link">Home</a>
+                <a href="./student-lessons.html" class="nav-link">Academic Activity</a>
+                <a href="./student-finance.html" class="nav-link">Finance</a>
+                <a href="../chat/student-teacher-chat.html" class="nav-link">Chat</a>
+            </nav>
+
+            <!-- Right side actions -->
+            <div class="header-actions">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search here..." aria-label="Search" id="globalSearch">
+                </div>
+                <button class="icon-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+                <div class="profile-pop" onclick="window.location.href='student-profile-improved.html'" title="Edit Profile">
+                    <!-- Use a local image as default to avoid network issues with external placeholders -->
+                    <img id="profileAvatar" src="../../../Images/logo.jpg" alt="avatar">
+                    <div class="profile-info-text">
+                        <div class="profile-id-class">
+                            <span id="studentId">ID: --</span>
+                            <span id="studentClass">Class: --</span>
+                        </div>
+                        <div class="profile-name" id="userName">Student</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+
+    <div class="gallery-container">
+        <div id="galleryContent">
+            <div class="loading">
+                <i class="fas fa-spinner"></i>
+                <p>Loading gallery...</p>
+            </div>
+        </div>
+
+        <!-- Folder View Modal -->
+        <div id="folderModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="folderTitle">Folder Contents</h2>
+                    <button class="close-btn" onclick="closeFolderModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-left-panel">
+                        <div class="description-section">
+                            <div class="description-title">Description</div>
+                            <div class="description-content" id="collectionDescription">
+                                <!-- Collection description will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-right-panel">
+                        <div id="folderContents">
+                            <!-- Folder contents will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="download-all-btn" onclick="downloadAllFromFolder()">
+                        <i class="fas fa-download"></i> Download All
+                    </button>
+                    <button class="close-modal-btn" onclick="closeFolderModal()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/config.js"></script>
+    <script>
+        const dashboardPage = "student-dashboard.html";
+         function renderMediaItem(file) {
+             const isVideo = file.kind === 'video' || (file.mimeType && file.mimeType.startsWith('video'));
+             const fileSize = formatFileSize(file.size);
+             
+             return `
+                 <div class="gallery-item">
+                     <div class="gallery-thumbnail">
+                         ${isVideo ? 
+                             `<div style="display: flex; align-items: center; justify-content: center; height: 100%; background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                                 <i class="fas fa-play-circle" style="font-size: 4rem; color: white; text-shadow: 0 4px 8px rgba(0,0,0,0.3);"></i>
+                             </div>` :
+                             `<img src="${galleryEscape(file.url)}" alt="${galleryEscape(file.filename)}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDIwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjRjBGMEYwIi8+CjxwYXRoIGQ9Ik04NSA2MEw4NSA5MEwxMTUgNzVMMTQ1IDkwVjYwTDExNSA0NUw4NSA2MFoiIGZpbGw9IiNEREQiLz4KPC9zdmc+'">`
+                         }
+                         <button class="photo-download-btn" onclick="downloadMedia(${galleryArg(file.url)}, ${galleryArg(file.filename)}, event)" title="Download ${galleryEscape(file.filename)}">
+                             <i class="fas fa-download"></i>
+                         </button>
+                         <div class="gallery-overlay">
+                             <i class="fas ${isVideo ? 'fa-play' : 'fa-eye'}"></i>
+                             <div class="gallery-overlay-text">${isVideo ? 'Play Video' : 'View Image'}</div>
+                         </div>
+                     </div>
+                     <div class="gallery-info">
+                         <div class="gallery-title" title="${galleryEscape(file.filename)}">${galleryEscape(truncateFilename(file.filename))}</div>
+                         <div class="gallery-meta">
+                             <span class="gallery-type">${isVideo ? 'Video' : 'Image'}</span>
+                             <span class="gallery-size">${fileSize}</span>
+                         </div>
+                     </div>
+                 </div>
+             `;
+         }
+
+    </script>
+    <script src="../../assets/js/gallery.js"></script>
+    <script>
+        // Load gallery when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadGallery();
+            loadStudentProfileData();
+        });
+
+        // Load student profile data in header
+        function loadStudentProfileData() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) {
+
+                    return;
+                }
+
+                const API_BASE_URL = window.API_BASE_URL || window.location.origin;
+
+                fetch(`${API_BASE_URL}/api/student/profile`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) throw new Error('Failed to load profile');
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success && data.data && data.data.student) {
+                        const student = data.data.student;
+                        
+                        // Update student name
+                        const userName = document.getElementById('userName');
+                        if (userName) {
+                            const fullName = `${student.firstName || ''} ${student.lastName || ''}`.trim();
+                            userName.textContent = fullName || 'Student';
+                        }
+                        
+                        // Update student ID
+                        const studentId = document.getElementById('studentId');
+                        if (studentId) {
+                            const id = student.indexNo || student._id || '--';
+                            studentId.textContent = `ID: ${id}`;
+                        }
+                        
+                        // Update student class
+                        const studentClass = document.getElementById('studentClass');
+                        if (studentClass) {
+                            const assignedClass = student.profile?.class || student.profile?.classId || '--';
+                            studentClass.textContent = `Class: ${assignedClass}`;
+                        }
+                        
+                        // Update profile avatar
+                        const profileAvatar = document.getElementById('profileAvatar');
+                        if (profileAvatar) {
+                            const avatarSrc = student.profilePicture || student.profile?.avatar;
+                            
+                            const setInitialsFallback = () => {
+                                const firstLetter = (student.firstName?.[0] || 'S').toUpperCase();
+                                const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#FF8C00'/><stop offset='100%' stop-color='#FF7A00'/></linearGradient></defs><rect rx='20' ry='20' width='40' height='40' fill='url(#g)'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='Poppins, Arial, sans-serif' font-size='18' fill='white'>${firstLetter}</text></svg>`;
+                                const defaultAvatar = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+                                profileAvatar.src = defaultAvatar;
+                            };
+
+                            if (avatarSrc) {
+                                profileAvatar.src = avatarSrc;
+                                profileAvatar.onerror = () => setInitialsFallback();
+                            } else {
+                                setInitialsFallback();
+                            }
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading student profile:', error);
+                });
+            } catch (error) {
+                console.error('Error in loadStudentProfileData:', error);
+            }
+        }
+    </script>
+    </main>
+</body>
+</html>

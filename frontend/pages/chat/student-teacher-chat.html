@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bubby — Chat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/teacher-dashboard.css">
+  <link rel="stylesheet" href="../../assets/css/admin-dashboard.css">
+  <link rel="stylesheet" href="../../assets/css/student-teacher-chat.css">
+  <style>
+    :root {
+      --primary-color: #FF8C00;
+      --primary-hover: #FF7A00;
+    }
+
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding: 1rem 0;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .back-button:hover {
+      background: var(--primary-hover);
+      transform: scale(1.05);
+    }
+
+    .gallery-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2d3748;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Admin Layout with Sidebar -->
+  <div class="dashboard-container" id="adminLayout" style="display:none;">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="logo">
+        <h2><i class="fas fa-home"></i> Dashboard</h2>
+      </div>
+      <nav class="nav-menu">
+        <!-- Quick Access Section -->
+        <div class="nav-section">
+          <a href="../admin/admin-dashboard.html" class="nav-item">
+            <i class="fas fa-tachometer-alt"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="../admin/admin-dashboard.html#inactive-users" class="nav-item">
+            <i class="fas fa-user-slash"></i>
+            <span>Inactive Users</span>
+          </a>
+          <a href="../admin/admin-dashboard.html#kids" class="nav-item">
+            <i class="fas fa-child"></i>
+            <span>Kids</span>
+          </a>
+          <a href="../admin/admin-dashboard.html#teachers" class="nav-item">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>Teachers</span>
+          </a>
+          <a href="../admin/class-management.html" class="nav-item">
+            <i class="fas fa-school"></i>
+            <span>Classes</span>
+          </a>
+        </div>
+        
+        <!-- Management Section -->
+        <div class="nav-section">
+          <div class="nav-section-title">Management</div>
+          <div class="nav-dropdown">
+            <a href="#" class="nav-item nav-dropdown-toggle" onclick="toggleAttendanceDropdown(event)">
+              <i class="fas fa-calendar-check"></i>
+              <span>Attendance</span>
+              <i class="fas fa-chevron-down dropdown-arrow"></i>
+            </a>
+            <div class="nav-dropdown-menu" id="attendanceDropdown">
+              <a href="../admin/student-attendance.html" class="nav-dropdown-item">
+                <i class="fas fa-users"></i>
+                <span>Student Attendance</span>
+              </a>
+              <a href="../admin/teacher-attendance.html" class="nav-dropdown-item">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Teacher Attendance</span>
+              </a>
+            </div>
+          </div>
+          <a href="../admin/finance-management.html" class="nav-item">
+            <i class="fas fa-dollar-sign"></i>
+            <span>Finance</span>
+          </a>
+          <a href="../admin/event-activity-management.html" class="nav-item">
+            <i class="fas fa-calendar"></i>
+            <span>Events & Activities</span>
+          </a>
+          <a href="../admin/meal-management.html" class="nav-item">
+            <i class="fas fa-utensils"></i>
+            <span>Meal</span>
+          </a>
+          <a href="../admin/media-gallery.html" class="nav-item">
+            <i class="fas fa-images"></i>
+            <span>Media & Gallery</span>
+          </a>
+        </div>
+        
+        <!-- Communication Section -->
+        <div class="nav-section">
+          <div class="nav-section-title">Communication</div>
+          <a href="student-teacher-chat.html" class="nav-item active">
+            <i class="fas fa-comments"></i>
+            <span>Chat</span>
+          </a>
+        </div>
+        
+        <!-- Account Section -->
+        <div class="nav-divider"></div>
+        <a href="../admin/settings.html" class="nav-item">
+          <i class="fas fa-cog"></i>
+          <span>Settings</span>
+        </a>
+        <a href="../admin/profile.html" class="nav-item">
+          <i class="fas fa-user"></i>
+          <span>Profile</span>
+        </a>
+        <a href="#" class="nav-item" onclick="event.preventDefault(); event.stopPropagation(); logout();">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Log Out</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Main Content for Admin -->
+    <div class="main-content">
+      <!-- Chat Content for Admin -->
+      <div class="chat-admin-wrapper">
+        <section class="chat-shell" aria-label="Student teacher chat">
+          <div class="chat-layout">
+            <aside class="chat-sidebar" aria-label="Conversations and search">
+              <div class="chat-sidebar-section-title">Search users</div>
+              <div class="chat-search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="userSearchInput" class="chat-search-input"
+                  placeholder="Search by name, email or index no." autocomplete="off" />
+              </div>
+              <div id="searchResults" class="chat-search-results">
+                <div class="chat-search-empty" id="searchEmptyState">Type at least 2 characters to search.</div>
+              </div>
+
+              <div class="chat-divider"></div>
+
+              <div class="chat-sidebar-section-title">Conversations</div>
+              <div id="conversationList" class="chat-conversation-list" aria-label="Conversation list"></div>
+            </aside>
+
+            <section class="chat-window" aria-label="Active conversation">
+              <header class="chat-window-header">
+                <div class="chat-header-info-container" style="display:none;" id="chatHeaderInfo">
+                  <div class="chat-header-left-group">
+                    <div class="chat-header-avatar-wrapper">
+                      <div class="chat-header-avatar-init" id="chatHeaderAvatar">?</div>
+                    </div>
+                    <div class="chat-header-text-container">
+                      <div class="chat-header-id" id="chatHeaderId"></div>
+                      <div class="chat-header-name" id="chatHeaderName"></div>
+                    </div>
+                  </div>
+                  <div class="chat-header-role" id="chatHeaderRole"></div>
+                </div>
+                <div id="chatHeaderPlaceholder">
+                  <div class="chat-window-title" id="chatWindowTitle">Select a conversation</div>
+                  <div class="chat-window-sub" id="chatWindowSub">Search for a teacher or student and start chatting.</div>
+                </div>
+              </header>
+
+              <div id="chatWindowEmpty" class="chat-window-empty">
+                Choose someone from the left sidebar or search to start a conversation.
+              </div>
+
+              <div id="chatMessages" class="chat-messages" style="display:none;"></div>
+
+              <form id="chatForm" class="chat-input-row" style="display: none;">
+                <div class="chat-input-wrapper">
+                  <button type="button" class="emoji-picker-btn" id="emojiPickerBtn" title="Add emoji">
+                    <i class="fas fa-smile"></i>
+                  </button>
+                  <input type="text" id="chatInput" class="chat-input" placeholder="Type a message…" autocomplete="off" />
+                  <div class="emoji-picker-container" id="emojiPickerContainer" style="display: none;"></div>
+                </div>
+                <button type="submit" class="chat-send-btn" id="chatSendButton">
+                  <span>Send</span>
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </form>
+            </section>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student/Teacher Layout with Top Header -->
+  <div id="defaultLayout" style="display:none;">
+    <header class="site-header">
+      <div class="header-inner">
+        <!-- Left side with logo and brand -->
+        <div class="header-left">
+          <div class="brand" aria-label="Bubbly brand">
+            <a href="../../index.html" class="logo" title="Bubbly Home">
+              <img src="../../../Images/Bubbly copy.png" alt="Bubbly logo" class="logo-img" />
+            </a>
+            <div class="brand-text">
+              <h1 class="brand-title">Bubbly</h1>
+              <span class="brand-subtitle">Kids Learning</span>
+            </div>
+          </div>
+        </div>
+
+        <nav class="main-nav">
+          <!-- Student Navigation -->
+          <div id="studentNav" style="display:none;">
+            <a href="../student/student-dashboard.html" class="nav-link">Home</a>
+            <a href="../student/student-lessons.html" class="nav-link">Academic Activity</a>
+            <a href="../student/student-dashboard.html" class="nav-link">Finance</a>
+            <a href="#" class="nav-link active">Chat</a>
+          </div>
+
+          <!-- Teacher Navigation -->
+          <div id="teacherNav" style="display:none;">
+            <a href="../teacher/teacher-dashboard.html" class="nav-link">Home</a>
+            <a href="../teacher/teacher-lms.html" class="nav-link">Academic Activity</a>
+            <div class="nav-dropdown">
+              <a href="#" class="nav-link dropdown-toggle">Attendance <i class="fas fa-chevron-down"></i></a>
+              <div class="dropdown-menu">
+                <a href="../teacher/my-attendance.html" class="dropdown-item">My Attendance</a>
+                <a href="../teacher/teacher-student-attendance.html" class="dropdown-item">Student Attendance</a>
+              </div>
+            </div>
+            <a href="#" class="nav-link active">Chat</a>
+          </div>
+        </nav>
+
+        <!-- Right side actions -->
+        <div class="header-actions">
+          <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search here..." aria-label="Search" id="globalSearch">
+          </div>
+          <button class="icon-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+          <div class="profile-pop" onclick="window.location.href='../teacher/teacher-profile-improved.html'" title="Edit Profile">
+            <!-- Use a local image as default to avoid network issues with external placeholders -->
+            <img id="profileAvatar" src="../../../Images/logo.jpg" alt="avatar">
+            <div class="profile-info">
+              <div class="profile-name" id="userName">Teacher</div>
+              <div class="profile-details">
+                <span id="studentId">ID: --</span>
+                <span id="studentClass">Class: --</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-container">
+      <!-- Standardized Header -->
+      <div class="gallery-header">
+        <a href="../student/student-dashboard.html" class="back-button" title="Back to home">
+          <i class="fas fa-arrow-left"></i>
+        </a>
+        <h1>Chat</h1>
+      </div>
+
+      <section class="chat-shell" aria-label="Student teacher chat">
+        <div class="chat-layout">
+          <aside class="chat-sidebar" aria-label="Conversations and search">
+            <div class="chat-sidebar-section-title">Search users</div>
+            <div class="chat-search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" id="userSearchInputDefault" class="chat-search-input"
+                placeholder="Search by name, email or index no." autocomplete="off" />
+            </div>
+            <div id="searchResultsDefault" class="chat-search-results">
+              <div class="chat-search-empty" id="searchEmptyStateDefault">Type at least 2 characters to search.</div>
+            </div>
+
+            <div class="chat-divider"></div>
+
+            <div class="chat-sidebar-section-title">Conversations</div>
+            <div id="conversationListDefault" class="chat-conversation-list" aria-label="Conversation list"></div>
+          </aside>
+
+          <section class="chat-window" aria-label="Active conversation">
+            <header class="chat-window-header">
+              <div class="chat-header-info-container" style="display:none;" id="chatHeaderInfoDefault">
+                <div class="chat-header-left-group">
+                  <div class="chat-header-avatar-wrapper">
+                    <div class="chat-header-avatar-init" id="chatHeaderAvatarDefault">?</div>
+                  </div>
+                  <div class="chat-header-text-container">
+                    <div class="chat-header-id" id="chatHeaderIdDefault"></div>
+                    <div class="chat-header-name" id="chatHeaderNameDefault"></div>
+                  </div>
+                </div>
+                <div class="chat-header-role" id="chatHeaderRoleDefault"></div>
+              </div>
+              <div id="chatHeaderPlaceholderDefault">
+                <div class="chat-window-title" id="chatWindowTitleDefault">Select a conversation</div>
+                <div class="chat-window-sub" id="chatWindowSubDefault">Search for a teacher or student and start chatting.</div>
+              </div>
+            </header>
+
+            <div id="chatWindowEmptyDefault" class="chat-window-empty">
+              Choose someone from the left sidebar or search to start a conversation.
+            </div>
+
+            <div id="chatMessagesDefault" class="chat-messages" style="display:none;"></div>
+
+            <form id="chatFormDefault" class="chat-input-row">
+              <div class="chat-input-wrapper">
+                <button type="button" class="emoji-picker-btn" id="emojiPickerBtnDefault" title="Add emoji">
+                  <i class="fas fa-smile"></i>
+                </button>
+                <input type="text" id="chatInputDefault" class="chat-input" placeholder="Type a message…" autocomplete="off" />
+                <div class="emoji-picker-container" id="emojiPickerContainerDefault" style="display: none;"></div>
+              </div>
+              <button type="submit" class="chat-send-btn" id="chatSendButtonDefault">
+                <span>Send</span>
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  
+
+  <!-- Show role-specific layout and navigation -->
+  <script>
+    // Logout function for admin
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      localStorage.removeItem('userRole');
+      window.location.href = '../../login.html';
+    }
+
+    (function () {
+      const userRole = localStorage.getItem('userRole');
+      const adminLayout = document.getElementById('adminLayout');
+      const defaultLayout = document.getElementById('defaultLayout');
+      const studentNav = document.getElementById('studentNav');
+      const teacherNav = document.getElementById('teacherNav');
+
+      if (userRole === 'admin' && adminLayout) {
+        // Show admin layout with sidebar
+        adminLayout.style.display = 'flex';
+        
+        // Load admin user info
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        if (user.name) {
+          const adminNameElement = document.getElementById('adminChatName');
+          if (adminNameElement) {
+            adminNameElement.textContent = user.name;
+          }
+          const avatarElement = document.querySelector('#adminLayout .profile-avatar');
+          if (avatarElement && user.name) {
+            const initial = user.name.charAt(0).toUpperCase();
+            avatarElement.setAttribute('data-initial', initial);
+            avatarElement.textContent = initial;
+          }
+        }
+      } else {
+        // Show default layout with top header
+        defaultLayout.style.display = 'block';
+        
+        if (userRole === 'student' && studentNav) {
+          studentNav.style.display = 'flex';
+        } else if (userRole === 'teacher' && teacherNav) {
+          teacherNav.style.display = 'flex';
+        }
+      }
+    })();
+  </script>
+
+  <script src="../../assets/js/config.js?v=202512051300"></script>
+  <script src="../../assets/js/admin-profile-shared.js?v=202512051300"></script>
+  <script src="../../assets/js/student-teacher-chat.js?v=202512051300"></script>
+
+  <style>
+    /* Attendance Dropdown Styles */
+    .nav-dropdown {
+        position: relative;
+    }
+    
+    .nav-dropdown-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+    }
+    
+    .dropdown-arrow {
+        font-size: 12px;
+        transition: transform 0.3s ease;
+    }
+    
+    .nav-dropdown.open .dropdown-arrow {
+        transform: rotate(180deg);
+    }
+    
+    .nav-dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(252, 253, 252, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 8px;
+        margin-top: 4px;
+        box-shadow: 0 4px 12px rgba(13, 204, 99, 0.1);
+        z-index: 1000;
+    }
+    
+    .nav-dropdown.open .nav-dropdown-menu {
+        display: block;
+    }
+    
+    .nav-dropdown-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 16px;
+        color: rgba(39, 39, 39, 0.8);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border-radius: 6px;
+        margin: 4px;
+    }
+    
+    .nav-dropdown-item:hover {
+        background: #FF8C00;
+        color: #999;
+        transform: translateX(4px);
+    }
+    
+    .nav-dropdown-item i {
+        margin-right: 12px;
+        font-size: 14px;
+        width: 16px;
+    }
+    </style>
+  
+  <script>
+  function toggleAttendanceDropdown(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    
+    const dropdown = event.currentTarget.closest('.nav-dropdown');
+    const isOpen = dropdown.classList.contains('open');
+    
+    // Close all other dropdowns
+    document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+    
+    // Toggle current dropdown
+    if (!isOpen) {
+      dropdown.classList.add('open');
+    }
+  }
+  
+  // Close dropdown when clicking outside
+  document.addEventListener('click', function(event) {
+    if (!event.target.closest('.nav-dropdown')) {
+      document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+    }
+  });
+  
+  // Navigation function for internal sections only
+  function navigateToSection(sectionName) {
+    // Settings and Profile now have separate pages, handle other sections
+    if (sectionName === 'settings') {
+      window.location.href = '../admin/settings.html';
+      return;
+    }
+    if (sectionName === 'profile') {
+      window.location.href = '../admin/profile.html';
+      return;
+    }
+    // For other sections, use the dashboard
+    localStorage.setItem('targetSection', sectionName);
+    window.location.href = '../admin/admin-dashboard.html#' + sectionName;
+  }
+  
+  // Logout function if it doesn't exist
+  function logout() {
+    // Clear any stored auth data
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('userData');
+    localStorage.removeItem('userRole');
+    
+    // Redirect to login page
+    window.location.href = '../../login.html';
+  }
+
+  // Load profile data in header
+  function loadProfileData() {
+    try {
+      const token = localStorage.getItem('token');
+      const userRole = localStorage.getItem('userRole');
+      
+      if (!token || !userRole) {
+
+        return;
+      }
+
+      const API_BASE_URL = window.API_BASE_URL || window.location.origin;
+      const endpoint = userRole === 'student' ? `${API_BASE_URL}/api/student/profile` : `${API_BASE_URL}/api/teacher/profile`;
+
+      fetch(endpoint, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      })
+      .then(response => {
+        if (!response.ok) throw new Error('Failed to load profile');
+        return response.json();
+      })
+      .then(data => {
+        const userData = userRole === 'student' ? data.data?.student : data.data?.teacher;
+        
+        if (userData) {
+          // Update user name
+          const userName = document.getElementById('userName');
+          if (userName) {
+            const fullName = `${userData.firstName || ''} ${userData.lastName || ''}`.trim();
+            userName.textContent = fullName || (userRole === 'student' ? 'Student' : 'Teacher');
+          }
+          
+          // Update ID
+          const idElement = document.getElementById('studentId');
+          if (idElement) {
+            const id = userData.indexNo || userData._id || '--';
+            idElement.textContent = `ID: ${id}`;
+          }
+          
+          // Update class
+          const classElement = document.getElementById('studentClass');
+          if (classElement) {
+            const assignedClass = userData.profile?.class || userData.profile?.classId || '--';
+            classElement.textContent = `Class: ${assignedClass}`;
+          }
+          
+          // Update avatar
+          const avatar = document.getElementById('profileAvatar');
+          if (avatar) {
+            const avatarSrc = userData.profile?.avatar || userData.profilePhoto;
+            if (avatarSrc) {
+              avatar.src = avatarSrc;
+            }
+          }
+        }
+      })
+      .catch(error => {
+        console.error('Error loading profile:', error);
+        // Try cached user data
+        try {
+          const cacheKey = userRole === 'student' ? 'studentProfile' : 'teacherProfile';
+          const cached = JSON.parse(localStorage.getItem(cacheKey) || localStorage.getItem('user') || '{}');
+          
+          if (cached && cached.firstName) {
+            const userName = document.getElementById('userName');
+            if (userName) {
+              const fullName = `${cached.firstName || ''} ${cached.lastName || ''}`.trim();
+              userName.textContent = fullName || (userRole === 'student' ? 'Student' : 'Teacher');
+            }
+            
+            const idElement = document.getElementById('studentId');
+            if (idElement) {
+              const id = cached.indexNo || cached._id || '--';
+              idElement.textContent = `ID: ${id}`;
+            }
+            
+            const classElement = document.getElementById('studentClass');
+            if (classElement) {
+              const assignedClass = cached.profile?.class || cached.profile?.classId || '--';
+              classElement.textContent = `Class: ${assignedClass}`;
+            }
+          }
+        } catch (_) {}
+      });
+    } catch (error) {
+      console.error('Error in loadProfileData:', error);
+    }
+  }
+
+  // Load profile when page is ready
+  document.addEventListener('DOMContentLoaded', loadProfileData);
+  // Also try loading immediately
+  loadProfileData();
+  </script>
+</body>
+
+</html>

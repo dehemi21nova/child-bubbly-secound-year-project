@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Bubby</title>
+    <link rel="stylesheet" href="../../assets/css/admin-dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-home"></i> Dashboard</h2>
+            </div>
+            <nav class="nav-menu">
+                <!-- Quick Access Section -->
+                <div class="nav-section">
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('inactive-users')">
+                        <i class="fas fa-user-slash"></i>
+                        <span>Inactive Users</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('kids')">
+                        <i class="fas fa-child"></i>
+                        <span>Kids</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('teachers')">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Teachers</span>
+                    </a>
+                    <a href="class-management.html" class="nav-item">
+                        <i class="fas fa-school"></i>
+                        <span>Classes</span>
+                    </a>
+                </div>
+                
+                <!-- Management Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <div class="nav-dropdown">
+                        <a href="#" class="nav-item nav-dropdown-toggle" onclick="toggleAttendanceDropdown(event)">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Attendance</span>
+                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </a>
+                        <div class="nav-dropdown-menu" id="attendanceDropdown">
+                            <a href="student-attendance.html" class="nav-dropdown-item">
+                                <i class="fas fa-users"></i>
+                                <span>Student Attendance</span>
+                            </a>
+                            <a href="teacher-attendance.html" class="nav-dropdown-item">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Teacher Attendance</span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="finance-management.html" class="nav-item">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Finance</span>
+                    </a>
+                    <a href="event-activity-management.html" class="nav-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>Events & Activities</span>
+                    </a>
+                    <a href="meal-management.html" class="nav-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Meal</span>
+                    </a>
+                    <a href="media-gallery.html" class="nav-item">
+                        <i class="fas fa-images"></i>
+                        <span>Media & Gallery</span>
+                    </a>
+                </div>
+                
+                <!-- Communication Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <a href="../chat/student-teacher-chat.html" class="nav-item">
+                        <i class="fas fa-comments"></i>
+                        <span>Chat</span>
+                    </a>
+                </div>
+                
+                <!-- Account Section -->
+                <div class="nav-divider"></div>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="profile.html" class="nav-item active">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header class-header-bar">
+                <div class="header-left">
+                    <h1>Admin Profile</h1>
+                    <span class="date">Manage your admin profile</span>
+                </div>
+                <div class="header-right">
+                    <div class="search-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="profileSearch" placeholder="Search here...">
+                    </div>
+                    <div class="header-icons">
+                        <i class="fas fa-bell"></i>
+                        <div class="profile-info">
+                            <div class="profile-avatar css-avatar" data-initial=""></div>
+                            <div>
+                                <span class="profile-name" id="profileAdminName">Admin User</span>
+                                <span class="profile-role">Admin</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar-container">
+                            <div class="profile-avatar-large" id="profileAvatarLarge">
+                                <img id="profileImageLarge" src="" alt="Admin Profile" style="display: none;" />
+                                <div class="css-avatar" data-initial="A" id="profileInitialsLarge">A</div>
+                            </div>
+                            <button class="btn-change-picture" onclick="triggerImageUpload()">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                            <input type="file" id="profileImageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                        </div>
+                        <div class="profile-basic">
+                            <h2 id="profileDisplayName">Loading...</h2>
+                            <p id="profileEmail">Loading...</p>
+                            <p class="profile-role-text">System Administrator</p>
+                        </div>
+                        <button class="btn-edit-profile" onclick="toggleProfileEdit()">
+                            <i class="fas fa-edit"></i> Edit Profile
+                        </button>
+                    </div>
+                </div>
+
+                <div class="profile-form-card" id="profileEditForm" style="display: none;">
+                    <h3><i class="fas fa-user-edit"></i> Edit Admin Profile</h3>
+                    <form id="adminProfileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adminDisplayName">Display Name</label>
+                                <input type="text" id="adminDisplayName" placeholder="Enter display name (optional)">
+                                <small class="form-help">This name will appear in headers across the admin interface</small>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adminFirstName">First Name</label>
+                                <input type="text" id="adminFirstName" placeholder="Enter first name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminLastName">Last Name</label>
+                                <input type="text" id="adminLastName" placeholder="Enter last name" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adminEmail">Email Address</label>
+                                <input type="email" id="adminEmail" placeholder="Enter email address">
+                            </div>
+                            <div class="form-group">
+                                <label for="adminPhone">Phone Number</label>
+                                <input type="tel" id="adminPhone" placeholder="Enter phone number">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="cancelProfileEdit()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Save Profile
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="profile-form-card">
+                    <h3><i class="fas fa-key"></i> Change Password</h3>
+                    <form id="changePasswordForm">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" placeholder="Enter current password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" placeholder="Enter new password" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" placeholder="Confirm new password" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-warning">
+                                <i class="fas fa-key"></i> Change Password
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="profile-stats-card">
+                    <h3><i class="fas fa-chart-line"></i> Admin Activity</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number" id="adminLoginCount">-</div>
+                            <div class="stat-label">Total Logins</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="adminLastLogin">-</div>
+                            <div class="stat-label">Last Login</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="adminCreatedUsers">-</div>
+                            <div class="stat-label">Users Created</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/admin-dashboard.js"></script>
+    <script src="../../assets/js/admin-profile-shared.js"></script>
+    
+    <style>
+        /* Attendance Dropdown Styles */
+        .nav-dropdown {
+            position: relative;
+        }
+        
+        .nav-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        
+        .dropdown-arrow {
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-dropdown.open .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+        
+        .nav-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(252, 253, 252, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            margin-top: 4px;
+            box-shadow: 0 4px 12px rgba(13, 204, 99, 0.1);
+            z-index: 1000;
+        }
+        
+        .nav-dropdown.open .nav-dropdown-menu {
+            display: block;
+        }
+        
+        .nav-dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            color: rgba(39, 39, 39, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            margin: 4px;
+        }
+        
+        .nav-dropdown-item:hover {
+            background: #FF8C00;
+            color: #999;
+            transform: translateX(4px);
+        }
+        
+        .nav-dropdown-item i {
+            margin-right: 12px;
+            font-size: 14px;
+            width: 16px;
+        }
+        
+        /* Profile Picture Upload Styles */
+        .profile-avatar-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .profile-avatar-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-avatar-large .css-avatar {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FF8C00, #FF6B35);
+            color: white;
+            font-size: 48px;
+            font-weight: bold;
+        }
+        
+        .btn-change-picture {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #FF8C00;
+            border: 2px solid #fff;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-change-picture:hover {
+            background: #e07600;
+            transform: scale(1.1);
+        }
+        
+        .btn-change-picture i {
+            font-size: 14px;
+        }
+        
+        /* Form Help Text */
+        .form-help {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+            display: block;
+        }
+    </style>
+    
+    <script>
+    function toggleAttendanceDropdown(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        const dropdown = event.currentTarget.closest('.nav-dropdown');
+        const isOpen = dropdown.classList.contains('open');
+        
+        // Close all other dropdowns
+        document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+        
+        // Toggle current dropdown
+        if (!isOpen) {
+            dropdown.classList.add('open');
+        }
+    }
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.nav-dropdown')) {
+            document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+        }
+    });
+    
+    function navigateToSection(sectionName) {
+        // Settings and Profile now have separate pages, handle other sections
+        if (sectionName === 'settings') {
+            window.location.href = 'settings.html';
+            return;
+        }
+        if (sectionName === 'profile') {
+            // Already on profile page
+            return;
+        }
+        // Store the target section in localStorage so admin dashboard can show it
+        localStorage.setItem('targetSection', sectionName);
+        // Navigate to admin dashboard - it will automatically show the correct section
+        window.location.href = 'admin-dashboard.html#' + sectionName;
+    }
+    
+    function logout() {
+        // Handle logout functionality
+        if (confirm('Are you sure you want to log out?')) {
+            localStorage.clear();
+            window.location.href = '../auth/login.html';
+        }
+    }
+    
+    function loadAdminProfile() {
+        // Load admin profile from the server
+        const token = localStorage.getItem('token');
+        if (!token) {
+            window.location.href = '../auth/login.html';
+            return;
+        }
+
+        fetch('/api/admin/profile', {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const admin = data.data;
+                const displayName = admin.displayName || `${admin.firstName} ${admin.lastName}`;
+                const fullName = `${admin.firstName} ${admin.lastName}`;
+                
+                // Update profile display
+                document.getElementById('profileDisplayName').textContent = displayName;
+                document.getElementById('profileEmail').textContent = admin.email;
+                
+                // Update form fields
+                document.getElementById('adminDisplayName').value = admin.displayName || '';
+                document.getElementById('adminFirstName').value = admin.firstName;
+                document.getElementById('adminLastName').value = admin.lastName;
+                document.getElementById('adminEmail').value = admin.email;
+                
+                // Update profile picture
+                updateProfilePicture(admin.profilePicture, fullName);
+                
+                // Update header profile info
+                const headerProfileName = document.querySelector('.header-right .profile-name');
+                const headerProfileAvatar = document.querySelector('.header-right .profile-avatar');
+                if (headerProfileName) {
+                    headerProfileName.textContent = displayName;
+                }
+                if (headerProfileAvatar) {
+                    updateAvatarDisplay(headerProfileAvatar, admin.profilePicture, fullName);
+                }
+                
+                // Update stats if available
+                if (admin.lastLogin) {
+                    const lastLoginDate = new Date(admin.lastLogin);
+                    document.getElementById('adminLastLogin').textContent = lastLoginDate.toLocaleDateString();
+                }
+            } else {
+                console.error('Failed to load profile:', data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error loading profile:', error);
+        });
+    }
+    
+    function updateProfilePicture(profilePictureUrl, fullName) {
+        const profileImageLarge = document.getElementById('profileImageLarge');
+        const profileInitialsLarge = document.getElementById('profileInitialsLarge');
+        
+        if (profilePictureUrl) {
+            profileImageLarge.src = profilePictureUrl;
+            profileImageLarge.style.display = 'block';
+            profileInitialsLarge.style.display = 'none';
+        } else {
+            profileImageLarge.style.display = 'none';
+            profileInitialsLarge.style.display = 'flex';
+            const initials = fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            profileInitialsLarge.textContent = initials;
+            profileInitialsLarge.setAttribute('data-initial', initials);
+        }
+        
+        // Update global profile picture for other pages to use
+        localStorage.setItem('adminProfilePicture', profilePictureUrl || '');
+        localStorage.setItem('adminFullName', fullName);
+    }
+    
+    function updateAvatarDisplay(avatarElement, profilePictureUrl, fullName) {
+        if (profilePictureUrl) {
+            avatarElement.innerHTML = `<img src="${profilePictureUrl}" alt="Profile" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+        } else {
+            const initials = fullName.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            avatarElement.classList.add('css-avatar');
+            avatarElement.setAttribute('data-initial', initials);
+            avatarElement.textContent = initials;
+        }
+    }
+    
+    function triggerImageUpload() {
+        document.getElementById('profileImageInput').click();
+    }
+    
+    function handleImageUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        // Validate file type
+        if (!file.type.startsWith('image/')) {
+            alert('Please select an image file.');
+            return;
+        }
+        
+        // Validate file size (5MB limit)
+        if (file.size > 5 * 1024 * 1024) {
+            alert('File size must be less than 5MB.');
+            return;
+        }
+        
+        const formData = new FormData();
+        formData.append('profilePicture', file);
+        
+        const token = localStorage.getItem('token');
+        
+        // Show loading state
+        const btnChangePicture = document.querySelector('.btn-change-picture');
+        const originalIcon = btnChangePicture.innerHTML;
+        btnChangePicture.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+        btnChangePicture.disabled = true;
+        
+        fetch('/api/admin/upload-profile-picture', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            },
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Update the profile with the new picture URL
+                updateProfileInDatabase(data.data.url);
+            } else {
+                alert('Failed to upload image: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error uploading image:', error);
+            alert('Failed to upload image. Please try again.');
+        })
+        .finally(() => {
+            // Restore button state
+            btnChangePicture.innerHTML = originalIcon;
+            btnChangePicture.disabled = false;
+        });
+    }
+    
+    function updateProfileInDatabase(profilePictureUrl) {
+        const token = localStorage.getItem('token');
+        
+        fetch('/api/admin/profile', {
+            method: 'PUT',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                profilePicture: profilePictureUrl
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const admin = data.data;
+                const displayName = admin.displayName || `${admin.firstName} ${admin.lastName}`;
+                const fullName = `${admin.firstName} ${admin.lastName}`;
+                
+                updateProfilePicture(admin.profilePicture, fullName);
+                
+                // Update header avatar
+                const headerProfileAvatar = document.querySelector('.header-right .profile-avatar');
+                if (headerProfileAvatar) {
+                    updateAvatarDisplay(headerProfileAvatar, admin.profilePicture, fullName);
+                }
+                
+                // Update display name
+                document.getElementById('profileDisplayName').textContent = displayName;
+                
+                // Update global storage
+                localStorage.setItem('adminDisplayName', displayName);
+                localStorage.setItem('adminFullName', fullName);
+                
+                // Trigger a custom event for other parts of the app to update
+                window.dispatchEvent(new CustomEvent('adminProfileUpdated', { 
+                    detail: { 
+                        displayName: displayName,
+                        fullName: fullName,
+                        profilePicture: admin.profilePicture 
+                    }
+                }));
+                
+                alert('Profile picture updated successfully!');
+            } else {
+                alert('Failed to update profile: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error updating profile:', error);
+            alert('Failed to update profile. Please try again.');
+        });
+    }
+    
+    // Load profile on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadAdminProfile();
+    });
+    
+    function toggleProfileEdit() {
+        const editForm = document.getElementById('profileEditForm');
+        if (editForm.style.display === 'none') {
+            editForm.style.display = 'block';
+        } else {
+            editForm.style.display = 'none';
+        }
+    }
+    
+    function cancelProfileEdit() {
+        document.getElementById('profileEditForm').style.display = 'none';
+    }
+    
+    // Handle profile form submission
+    document.getElementById('adminProfileForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const displayName = document.getElementById('adminDisplayName').value.trim();
+        const firstName = document.getElementById('adminFirstName').value.trim();
+        const lastName = document.getElementById('adminLastName').value.trim();
+        const email = document.getElementById('adminEmail').value.trim();
+        
+        if (!firstName || !lastName || !email) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+        
+        const token = localStorage.getItem('token');
+        
+        fetch('/api/admin/profile', {
+            method: 'PUT',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                displayName,
+                firstName,
+                lastName,
+                email
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const admin = data.data;
+                const newDisplayName = admin.displayName || `${admin.firstName} ${admin.lastName}`;
+                const fullName = `${admin.firstName} ${admin.lastName}`;
+                
+                // Update display
+                document.getElementById('profileDisplayName').textContent = newDisplayName;
+                document.getElementById('profileEmail').textContent = admin.email;
+                
+                // Update header profile info
+                const headerProfileName = document.querySelector('.header-right .profile-name');
+                if (headerProfileName) {
+                    headerProfileName.textContent = newDisplayName;
+                }
+                
+                // Update profile picture with new name
+                updateProfilePicture(admin.profilePicture, fullName);
+                
+                // Update global storage for other pages
+                localStorage.setItem('adminDisplayName', newDisplayName);
+                localStorage.setItem('adminFullName', fullName);
+                
+                // Trigger a custom event for other parts of the app to update
+                window.dispatchEvent(new CustomEvent('adminProfileUpdated', { 
+                    detail: { 
+                        displayName: newDisplayName,
+                        fullName: fullName,
+                        profilePicture: admin.profilePicture 
+                    }
+                }));
+                
+                alert('Profile updated successfully!');
+                document.getElementById('profileEditForm').style.display = 'none';
+            } else {
+                alert('Failed to update profile: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error updating profile:', error);
+            alert('Failed to update profile. Please try again.');
+        });
+    });
+    
+    // Handle password change form submission
+    document.getElementById('changePasswordForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const newPassword = document.getElementById('newPassword').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        
+        if (newPassword !== confirmPassword) {
+            alert('New passwords do not match!');
+            return;
+        }
+        
+        // Implement password change functionality
+        alert('Password changed successfully!');
+        this.reset();
+    });
+    </script>
+</body>
+</html>

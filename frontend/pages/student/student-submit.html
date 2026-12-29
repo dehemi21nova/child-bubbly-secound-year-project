@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Lesson Answer - KinderConnect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: #222;
+      background: linear-gradient(135deg, #fef5e7 0%, #fdebd0 50%, #fce1bb 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .page-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* Header Section */
+    .page-header {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 30px rgba(255, 140, 66, 0.15);
+      border: 1px solid rgba(255, 140, 66, 0.1);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ff8c42, #ff6b35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 32px;
+      box-shadow: 0 8px 20px rgba(255, 140, 66, 0.35);
+    }
+
+    .header-text h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #2f3b4a;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ff8c42, #ff6b35);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-text p {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    .back-btn {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      border: 2px solid #e0e0e0;
+      color: #666;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: linear-gradient(135deg, #e9ecef, #dee2e6);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* Lesson Info Card */
+    .lesson-info-card {
+      background: white;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border: 2px solid #f0f2f6;
+    }
+
+    .lesson-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #2f3b4a;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lesson-title i {
+      color: #ff8c42;
+    }
+
+    .lesson-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #666;
+      background: #f8f9fa;
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    .detail-item i {
+      color: #ff8c42;
+    }
+
+    .view-lesson-btn {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+    .view-lesson-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Upload Section */
+    .upload-section {
+      background: white;
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border: 2px solid #f0f2f6;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #2f3b4a;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      color: #ff8c42;
+    }
+
+    .file-upload-area {
+      border: 3px dashed #e0e0e0;
+      border-radius: 16px;
+      padding: 40px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      background: linear-gradient(135deg, #fafbfc, #f8f9fa);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .file-upload-area:hover {
+      border-color: #ff8c42;
+      background: linear-gradient(135deg, #fff9f5, #fff5ed);
+    }
+
+    .file-upload-area.drag-over {
+      border-color: #ff8c42;
+      background: linear-gradient(135deg, #fff5ed, #ffe5d9);
+      transform: scale(1.02);
+    }
+
+    .upload-icon {
+      font-size: 48px;
+      color: #ff8c42;
+      margin-bottom: 16px;
+    }
+
+    .upload-text {
+      font-size: 1.1rem;
+      color: #2f3b4a;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .upload-hint {
+      font-size: 0.9rem;
+      color: #999;
+    }
+
+    #answerPdf {
+      display: none;
+    }
+
+    .file-info {
+      margin-top: 20px;
+      padding: 16px;
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      border-radius: 12px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      border: 2px solid #81c784;
+    }
+
+    .file-info.show {
+      display: flex;
+    }
+
+    .file-info i {
+      font-size: 24px;
+      color: #2e7d32;
+    }
+
+    .file-details {
+      flex: 1;
+    }
+
+    .file-name {
+      font-weight: 600;
+      color: #1b5e20;
+      margin-bottom: 4px;
+    }
+
+    .file-size {
+      font-size: 0.85rem;
+      color: #388e3c;
+    }
+
+    .remove-file-btn {
+      background: #f44336;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .remove-file-btn:hover {
+      background: #d32f2f;
+      transform: scale(1.05);
+    }
+
+    .submit-actions {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .submit-btn {
+      flex: 1;
+      background: linear-gradient(135deg, #ff8c42, #ff6b35);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 140, 66, 0.4);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Message Alert */
+    .message-alert {
+      padding: 14px 20px;
+      border-radius: 12px;
+      margin-top: 16px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      animation: slideDown 0.3s ease;
+    }
+
+    .message-alert.show {
+      display: flex;
+    }
+
+    .message-alert.success {
+      background: linear-gradient(135deg, #d4edda, #c3e6cb);
+      color: #155724;
+      border: 2px solid #28a745;
+    }
+
+    .message-alert.error {
+      background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+      color: #721c24;
+      border: 2px solid #dc3545;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Submission Status Card */
+    .submission-card {
+      background: white;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      border: 2px solid #f0f2f6;
+    }
+
+    .no-submission {
+      text-align: center;
+      padding: 40px 20px;
+      color: #999;
+    }
+
+    .no-submission i {
+      font-size: 48px;
+      color: #e0e0e0;
+      margin-bottom: 16px;
+    }
+
+    .submission-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .submission-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      align-self: flex-start;
+    }
+
+    .status-submitted {
+      background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+      color: #0c5460;
+      border: 2px solid #17a2b8;
+    }
+
+    .status-graded {
+      background: linear-gradient(135deg, #d4edda, #c3e6cb);
+      color: #155724;
+      border: 2px solid #28a745;
+    }
+
+    .grade-display {
+      background: linear-gradient(135deg, #fff9c4, #fff59d);
+      padding: 20px;
+      border-radius: 12px;
+      border: 2px solid #fbc02d;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .grade-display i {
+      font-size: 32px;
+      color: #f57f17;
+    }
+
+    .grade-info {
+      flex: 1;
+    }
+
+    .grade-label {
+      font-size: 0.85rem;
+      color: #f57f17;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .grade-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #e65100;
+    }
+
+    .feedback-box {
+      background: linear-gradient(135deg, #e1bee7, #ce93d8);
+      padding: 16px;
+      border-radius: 12px;
+      border-left: 4px solid #9c27b0;
+    }
+
+    .feedback-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #6a1b9a;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feedback-text {
+      color: #4a148c;
+      line-height: 1.6;
+    }
+
+    .view-submission-btn {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: inherit;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+      align-self: flex-start;
+    }
+
+    .view-submission-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Loading State */
+    .loading-spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid #f0f0f0;
+      border-top-color: #ff8c42;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .page-container {
+        padding: 16px;
+      }
+
+      .page-header {
+        padding: 24px;
+      }
+
+      .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-left {
+        width: 100%;
+      }
+
+      .back-btn {
+        align-self: flex-end;
+      }
+
+      .header-text h1 {
+        font-size: 1.5rem;
+      }
+
+      .upload-section,
+      .submission-card {
+        padding: 20px;
+      }
+
+      .file-upload-area {
+        padding: 30px 15px;
+      }
+
+      .submit-actions {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 28px;
+      }
+
+      .lesson-details {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .detail-item {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="brand" aria-label="Bubby brand">
+          <a href="../../index.html" class="logo" title="Bubbly Home">
+            <img src="../../../Images/Bubbly copy.png" alt="Bubbly logo" class="logo-img" />
+          </a>
+          <div class="brand-text">
+            <h1 class="brand-title">Bubbly</h1>
+            <span class="brand-subtitle">Kids Learning</span>
+          </div>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="./student-dashboard.html" class="nav-link">Home</a>
+        <a href="./student-lessons.html" class="nav-link">Academic Activity</a>
+        <a href="./student-finance.html" class="nav-link">Finance</a>
+        <a href="../chat/student-teacher-chat.html" class="nav-link">Chat</a>
+      </nav>
+      <div class="header-actions">
+        <div class="search-container">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search here..." aria-label="Search" id="globalSearch">
+        </div>
+        <button class="icon-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+        <div class="profile-pop" onclick="window.location.href='student-profile-improved.html'" title="Edit Profile">
+          <img id="profileAvatar" src="../../../Images/logo.jpg" alt="avatar">
+          <div class="profile-name" id="userName">Student</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="page-container">
+    <!-- Header Section -->
+    <div class="page-header">
+      <div class="header-content">
+        <div class="header-left">
+          <div class="header-icon">
+            <i class="fas fa-file-upload"></i>
+          </div>
+          <div class="header-text">
+            <h1>Submit Your Answer</h1>
+            <p>Upload your completed assignment</p>
+          </div>
+        </div>
+        <a href="student-lessons.html" class="back-btn">
+          <i class="fas fa-arrow-left"></i>
+          Back to Lessons
+        </a>
+      </div>
+    </div>
+
+    <!-- Lesson Info Card -->
+    <div class="lesson-info-card">
+      <div id="lessonMeta">
+        <div style="text-align: center; padding: 20px;">
+          <div class="loading-spinner" style="margin: 0 auto;"></div>
+          <p style="margin-top: 12px; color: #666;">Loading lesson details...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload Section -->
+    <div class="upload-section">
+      <h2 class="section-title">
+        <i class="fas fa-cloud-upload-alt"></i>
+        Upload Your Answer
+      </h2>
+      <form id="submitForm">
+        <label for="answerPdf">
+          <div class="file-upload-area" id="uploadArea">
+            <div class="upload-icon">
+              <i class="fas fa-file-pdf"></i>
+            </div>
+            <div class="upload-text">Click to browse or drag & drop</div>
+            <div class="upload-hint">PDF files only (Max 10MB)</div>
+          </div>
+        </label>
+        <input type="file" id="answerPdf" accept="application/pdf" required />
+        
+        <div class="file-info" id="fileInfo">
+          <i class="fas fa-file-pdf"></i>
+          <div class="file-details">
+            <div class="file-name" id="fileName"></div>
+            <div class="file-size" id="fileSize"></div>
+          </div>
+          <button type="button" class="remove-file-btn" id="removeFile">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div class="submit-actions">
+          <button type="submit" class="submit-btn" id="submitBtn" disabled>
+            <i class="fas fa-paper-plane"></i>
+            Submit Answer
+          </button>
+        </div>
+
+        <div class="message-alert" id="messageAlert">
+          <i class="fas fa-check-circle"></i>
+          <span id="messageText"></span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Submission Status Card -->
+    <div class="submission-card">
+      <h2 class="section-title">
+        <i class="fas fa-clipboard-check"></i>
+        My Submission Status
+      </h2>
+      <div id="mySubmission">
+        <div class="no-submission">
+          <i class="fas fa-inbox"></i>
+          <p>No submission yet</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/js/config.js"></script>
+  <script src="../../assets/js/student-submit.js"></script>
+</body>
+</html>

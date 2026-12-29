@@ -1,0 +1,14 @@
+{
+  "name": "child-bubbly",
+  "version": "1.1.0",
+  "private": true,
+  "engines": {"node": ">=20.19"},
+  "workspaces": ["backend"],
+  "scripts": {
+    "dev": "node backend/src/server.js",
+    "start": "node backend/src/server.js --production",
+    "check": "node tests/syntax.js",
+    "test": "node --test tests/system.test.js"
+  },
+  "devDependencies": {"mongodb-memory-server-core":"12.1.0"}
+}

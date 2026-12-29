@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Event & Activity Management - Bubbly</title>
+    <link rel="stylesheet" href="../../assets/css/admin-dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/event-activity-management.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-home"></i> Dashboard</h2>
+            </div>
+            <nav class="nav-menu">
+                <!-- Quick Access Section -->
+                <div class="nav-section">
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('inactive-users')">
+                        <i class="fas fa-user-slash"></i>
+                        <span>Inactive Users</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('kids')">
+                        <i class="fas fa-child"></i>
+                        <span>Kids</span>
+                    </a>
+                    <a href="admin-dashboard.html" class="nav-item" onclick="navigateToSection('teachers')">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Teachers</span>
+                    </a>
+                    <a href="class-management.html" class="nav-item">
+                        <i class="fas fa-school"></i>
+                        <span>Classes</span>
+                    </a>
+                </div>
+                
+                <!-- Management Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Management</div>
+                    <div class="nav-dropdown">
+                        <a href="#" class="nav-item nav-dropdown-toggle" onclick="toggleAttendanceDropdown(event)">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>Attendance</span>
+                            <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </a>
+                        <div class="nav-dropdown-menu" id="attendanceDropdown">
+                            <a href="student-attendance.html" class="nav-dropdown-item">
+                                <i class="fas fa-users"></i>
+                                <span>Student Attendance</span>
+                            </a>
+                            <a href="teacher-attendance.html" class="nav-dropdown-item">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Teacher Attendance</span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="finance-management.html" class="nav-item">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Finance</span>
+                    </a>
+                    <a href="event-activity-management.html" class="nav-item active">
+                        <i class="fas fa-calendar"></i>
+                        <span>Events & Activities</span>
+                    </a>
+                    <a href="meal-management.html" class="nav-item">
+                        <i class="fas fa-utensils"></i>
+                        <span>Meal</span>
+                    </a>
+                    <a href="media-gallery.html" class="nav-item">
+                        <i class="fas fa-images"></i>
+                        <span>Media & Gallery</span>
+                    </a>
+                </div>
+                
+                <!-- Communication Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Communication</div>
+                    <a href="../chat/student-teacher-chat.html" class="nav-item">
+                        <i class="fas fa-comments"></i>
+                        <span>Chat</span>
+                    </a>
+                </div>
+                
+                <!-- Account Section -->
+                <div class="nav-divider"></div>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item" onclick="event.preventDefault(); event.stopPropagation(); logout();">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left">
+                    <h1>Event & Activity</h1>
+                    <span class="date">All event and activity details are automatically saved to database</span>
+                </div>
+                <div class="header-right">
+                    <div class="search-container">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search here..." id="event-search">
+                    </div>
+                    <div class="header-icons">
+                        <i class="fas fa-bell"></i>
+                        <div class="profile-info">
+                            <div class="profile-avatar css-avatar" data-initial=""></div>
+                            <div>
+                                <span class="profile-name" id="adminNameEvents">Admin User</span>
+                                <span class="profile-role">Admin</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card total">
+                    <div class="stat-number" id="totalEvents">0</div>
+                    <div class="stat-label">Total Events</div>
+                </div>
+                <div class="stat-card upcoming">
+                    <div class="stat-number" id="upcomingEvents">0</div>
+                    <div class="stat-label">Upcoming</div>
+                </div>
+                <div class="stat-card ongoing">
+                    <div class="stat-number" id="ongoingEvents">0</div>
+                    <div class="stat-label">Ongoing</div>
+                </div>
+                <div class="stat-card completed">
+                    <div class="stat-number" id="completedEvents">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+            </div>
+
+            <!-- Events Container -->
+            <div class="events-container">
+                <div class="events-header">
+                    <div class="search-filter">
+                        <input type="text" placeholder="Search here..." id="event-search-table">
+                        <select id="filter-type">
+                            <option value="all">All Types</option>
+                            <option value="academic">Academic</option>
+                            <option value="sports">Sports</option>
+                            <option value="cultural">Cultural</option>
+                            <option value="field-trip">Field Trip</option>
+                            <option value="celebration">Celebration</option>
+                            <option value="workshop">Workshop</option>
+                            <option value="holiday">Public Holiday</option>
+                        </select>
+                        <select id="filter-status">
+                            <option value="all">All Status</option>
+                            <option value="scheduled">Scheduled</option>
+                            <option value="ongoing">Ongoing</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <button class="btn-add-event" onclick="showAddEventModal()">
+                        <i class="fas fa-plus"></i>
+                        Add Event
+                    </button>
+                </div>
+
+                <div class="events-table-container">
+                    <table class="events-table">
+                        <thead>
+                            <tr>
+                                <th>Event Name</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="events-table-body">
+                            <!-- Events will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination">
+                    <button class="pagination-btn" id="event-prev-page" onclick="changeEventPage(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="page-info">
+                        <span id="event-current-page">1</span>
+                    </span>
+                    <button class="pagination-btn" id="event-next-page" onclick="changeEventPage(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Calendar Modal (Hidden by default) -->
+            <div class="calendar-modal" id="calendar-modal" style="display: none;">
+                <div class="calendar-modal-content">
+                    <!-- School Calendar -->
+                    <div class="calendar-card">
+                        <div class="calendar-header">
+                            <h3>School Calendar</h3>
+                            <div class="month-selector">
+                                <span id="current-month">March 2021</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="calendar-grid">
+                            <div class="calendar-weekdays">
+                                <div class="weekday">Sun</div>
+                                <div class="weekday">Mon</div>
+                                <div class="weekday">Tue</div>
+                                <div class="weekday">Wed</div>
+                                <div class="weekday">Thu</div>
+                                <div class="weekday">Fri</div>
+                                <div class="weekday">Sat</div>
+                            </div>
+                            <div class="calendar-days" id="calendar-days">
+                                <!-- Calendar days will be generated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event & Activity Form -->
+                    <div class="event-form-card">
+                        <div class="form-header">
+                            <h3>Event & Activity</h3>
+                        </div>
+                        <form class="event-form" id="event-form">
+                            <div class="form-group">
+                                <label for="event-type">Select Event /Activity</label>
+                                <div class="select-wrapper">
+                                    <select id="event-type" name="eventType" required>
+                                        <option value="">Event/Activity</option>
+                                        <option value="academic">Academic Event</option>
+                                        <option value="sports">Sports Activity</option>
+                                        <option value="cultural">Cultural Event</option>
+                                        <option value="field-trip">Field Trip</option>
+                                        <option value="celebration">Celebration</option>
+                                        <option value="workshop">Workshop</option>
+                                        <option value="holiday">Public Holiday</option>
+                                    </select>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="activity-name">Activity Name*</label>
+                                <input type="text" id="activity-name" name="activityName" placeholder="Every/Activity name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <textarea id="description" name="description" placeholder="Description" rows="3"></textarea>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="event-date">Date</label>
+                                    <input type="date" id="event-date" name="eventDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="event-time">Time</label>
+                                    <input type="time" id="event-time" name="eventTime" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="duration">Duration</label>
+                                    <input type="text" id="duration" name="duration" placeholder="e.g., 2 hours">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="additional-info">Add more</label>
+                                <textarea id="additional-info" name="additionalInfo" placeholder="Description" rows="2"></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn-cancel" onclick="closeCalendarModal()">Cancel</button>
+                                <button type="submit" class="btn-save">Save</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Add Event Modal -->
+    <div class="modal" id="add-event-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Event</h3>
+                <button class="modal-close" onclick="closeAddEventModal()">&times;</button>
+            </div>
+            <form id="add-event-form" class="event-form">
+                <div class="form-group">
+                    <label for="add-event-type">Select Event/Activity</label>
+                    <select id="add-event-type" name="eventType" required>
+                        <option value="">Event/Activity</option>
+                        <option value="academic">Academic Event</option>
+                        <option value="sports">Sports Activity</option>
+                        <option value="cultural">Cultural Event</option>
+                        <option value="field-trip">Field Trip</option>
+                        <option value="celebration">Celebration</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="holiday">Public Holiday</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="add-activity-name">Activity Name*</label>
+                    <input type="text" id="add-activity-name" name="activityName" placeholder="Event/Activity name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="add-description">Description</label>
+                    <textarea id="add-description" name="description" placeholder="Description" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="add-event-date">Date</label>
+                        <input type="date" id="add-event-date" name="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-event-time">Time</label>
+                        <input type="time" id="add-event-time" name="eventTime" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="add-duration">Duration</label>
+                    <input type="text" id="add-duration" name="duration" placeholder="e.g., 2 hours">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeAddEventModal()">Cancel</button>
+                    <button type="submit" class="btn-save">Save Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Success!</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <i class="fas fa-check-circle success-icon"></i>
+                <p id="success-message">Event has been successfully created!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-ok">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Event Modal -->
+    <div class="modal" id="edit-event-modal">
+        <div class="modal-content edit-modal">
+            <div class="modal-header">
+                <h3>Edit Event</h3>
+                <button class="modal-close" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="edit-event-form" class="edit-form">
+                <div class="form-group">
+                    <label for="edit-event-type">Select Event /Activity</label>
+                    <div class="select-wrapper">
+                        <select id="edit-event-type" name="eventType" required>
+                            <option value="">Event/Activity</option>
+                            <option value="academic">Academic Event</option>
+                            <option value="sports">Sports Activity</option>
+                            <option value="cultural">Cultural Event</option>
+                            <option value="field-trip">Field Trip</option>
+                            <option value="celebration">Celebration</option>
+                            <option value="workshop">Workshop</option>
+                            <option value="holiday">Public Holiday</option>
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-activity-name">Activity Name*</label>
+                    <input type="text" id="edit-activity-name" name="activityName" placeholder="Activity name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-description">Description</label>
+                    <textarea id="edit-description" name="description" placeholder="Description" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-event-date">Date</label>
+                        <input type="date" id="edit-event-date" name="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-event-time">Time</label>
+                        <input type="time" id="edit-event-time" name="eventTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-duration">Duration</label>
+                        <input type="text" id="edit-duration" name="duration" placeholder="e.g., 2 hours">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-additional-info">Add more</label>
+                    <textarea id="edit-additional-info" name="additionalInfo" placeholder="Description" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-status">Status</label>
+                    <div class="select-wrapper">
+                        <select id="edit-status" name="status">
+                            <option value="scheduled">Scheduled</option>
+                            <option value="ongoing">Ongoing</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+                    <button type="submit" class="btn-save">Update Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="delete-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Delete</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <i class="fas fa-exclamation-triangle warning-icon"></i>
+                <p>Are you sure you want to delete this event? This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+                <button class="btn-delete" id="confirm-delete">Delete</button>
+            </div>
+        </div>
+    </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="../../assets/js/config.js?v=202510222100"></script>
+    <script src="../../assets/js/admin-profile-shared.js"></script>
+    <script src="../../assets/js/event-activity-management.js?v=202510222100"></script>
+    
+    <style>
+    /* Attendance Dropdown Styles */
+    .nav-dropdown {
+        position: relative;
+    }
+    
+    .nav-dropdown-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+    }
+    
+    .dropdown-arrow {
+        font-size: 12px;
+        transition: transform 0.3s ease;
+    }
+    
+    .nav-dropdown.open .dropdown-arrow {
+        transform: rotate(180deg);
+    }
+    
+    .nav-dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(252, 253, 252, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 8px;
+        margin-top: 4px;
+        box-shadow: 0 4px 12px rgba(13, 204, 99, 0.1);
+        z-index: 1000;
+    }
+    
+    .nav-dropdown.open .nav-dropdown-menu {
+        display: block;
+    }
+    
+    .nav-dropdown-item {
+        display: flex;
+        align-items: center;
+        padding: 12px 16px;
+        color: rgba(39, 39, 39, 0.8);
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border-radius: 6px;
+        margin: 4px;
+    }
+    
+    .nav-dropdown-item:hover {
+        background: #FF8C00;
+        color: #999;
+        transform: translateX(4px);
+    }
+    
+    .nav-dropdown-item i {
+        margin-right: 12px;
+        font-size: 14px;
+        width: 16px;
+    }
+    </style>
+    
+    <script>
+    function toggleAttendanceDropdown(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        const dropdown = event.currentTarget.closest('.nav-dropdown');
+        const isOpen = dropdown.classList.contains('open');
+        
+        // Close all other dropdowns
+        document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+        
+        // Toggle current dropdown
+        if (!isOpen) {
+            dropdown.classList.add('open');
+        }
+    }
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.nav-dropdown')) {
+            document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+        }
+    });
+    </script>
+    
+    <script>
+    // Navigation function for internal sections only
+    function navigateToSection(sectionName) {
+        // Settings and Profile now have separate pages, handle other sections
+        if (sectionName === 'settings') {
+            window.location.href = 'settings.html';
+            return;
+        }
+        if (sectionName === 'profile') {
+            window.location.href = 'profile.html';
+            return;
+        }
+        // For other sections, use the dashboard
+        localStorage.setItem('targetSection', sectionName);
+        window.location.href = 'admin-dashboard.html#' + sectionName;
+    }
+    
+    // Logout function if it doesn't exist
+    function logout() {
+        // Clear any stored auth data
+        localStorage.removeItem('authToken');
+        localStorage.removeItem('userData');
+        localStorage.removeItem('userRole');
+        
+        // Redirect to login page
+        window.location.href = '../../login.html';
+    }
+    </script>
+</body>
+</html>

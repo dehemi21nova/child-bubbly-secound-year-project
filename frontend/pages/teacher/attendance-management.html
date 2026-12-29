@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bubby — Teacher Attendance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/teacher-dashboard.css">
+  <link rel="stylesheet" href="../../../assets/css/attendance-management.css">
+</head>
+<body class="attendance-page">
+  <header class="site-header">
+        <div class="header-inner">
+            <!-- Left side with logo and brand -->
+            <div class="header-left">
+                <div class="brand" aria-label="Bubbly brand">
+                    <a href="../../index.html" class="logo" title="Bubbly Home">
+                        <img src="../../../Images/Bubbly copy.png" alt="Bubbly logo" class="logo-img" />
+                    </a>
+                    <div class="brand-text">
+                        <h1 class="brand-title">Bubbly</h1>
+                        <span class="brand-subtitle">Kids Learning</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center navigation -->
+            <nav class="main-nav">
+                <a href="./teacher-dashboard.html" class="nav-link">Home</a>
+                <a href="./teacher-lms.html" class="nav-link">Academic Activity</a>
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle active">Attendance <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="my-attendance.html" class="dropdown-item">My Attendance</a>
+                        <a href="teacher-student-attendance.html" class="dropdown-item">Student Attendance</a>
+                    </div>
+                </div>
+                <a href="../chat/student-teacher-chat.html" class="nav-link">Chat</a>
+            </nav>
+
+            <!-- Right side actions -->
+            <div class="header-actions">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search here..." aria-label="Search" id="globalSearch">
+                </div>
+                <button class="icon-btn" title="Notifications"><i class="fas fa-bell"></i></button>
+                <div class="profile-pop" onclick="window.location.href='teacher-profile-improved.html'" title="Edit Profile">
+                    <!-- Use a local image as default to avoid network issues with external placeholders -->
+                    <img id="profileAvatar" src="../../../Images/logo.jpg" alt="avatar">
+                    <div class="profile-name" id="userName">Teacher</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+  <main class="dashboard-main">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1><i class="fas fa-clipboard-check"></i> Student Attendance</h1>
+      <div class="header-actions">
+        <button id="printAttendanceBtn" class="btn btn-outline" title="Print">
+          <i class="fas fa-print"></i> Print
+        </button>
+        <button id="exportAttendanceBtn" class="btn btn-outline" title="Export">
+          <i class="fas fa-file-export"></i> Export
+        </button>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-container">
+      <div class="filter-group">
+        <label for="classFilter">Class</label>
+        <select id="classFilter" class="form-select">
+          <option value="">Select Class</option>
+          <!-- Will be populated by JavaScript -->
+        </select>
+      </div>
+      
+      <div class="filter-group">
+        <label for="dateFilter">Date</label>
+        <input type="date" id="dateFilter" class="form-control" value="">
+      </div>
+      
+      <div class="filter-group">
+        <label for="statusFilter">Status</label>
+        <select id="statusFilter" class="form-select">
+          <option value="">All</option>
+          <option value="present">Present</option>
+          <option value="absent">Absent</option>
+          <option value="late">Late</option>
+          <option value="excused">Excused</option>
+        </select>
+      </div>
+      
+      <button id="applyFiltersBtn" class="btn btn-primary">
+        <i class="fas fa-filter"></i> Apply Filters
+      </button>
+      
+      <button id="resetFiltersBtn" class="btn btn-outline">
+        <i class="fas fa-redo"></i> Reset
+      </button>
+    </div>
+
+    <!-- Attendance Summary -->
+    <div class="attendance-summary-cards">
+      <div class="summary-card">
+        <div class="summary-icon present">
+          <i class="fas fa-user-check"></i>
+        </div>
+        <div class="summary-details">
+          <span class="summary-count" id="presentCount">0</span>
+          <span class="summary-label">Present</span>
+        </div>
+      </div>
+      
+      <div class="summary-card">
+        <div class="summary-icon absent">
+          <i class="fas fa-user-times"></i>
+        </div>
+        <div class="summary-details">
+          <span class="summary-count" id="absentCount">0</span>
+          <span class="summary-label">Absent</span>
+        </div>
+      </div>
+      
+      <div class="summary-card">
+        <div class="summary-icon late">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="summary-details">
+          <span class="summary-count" id="lateCount">0</span>
+          <span class="summary-label">Late</span>
+        </div>
+      </div>
+      
+      <div class="summary-card">
+        <div class="summary-icon excused">
+          <i class="fas fa-umbrella-beach"></i>
+        </div>
+        <div class="summary-details">
+          <span class="summary-count" id="excusedCount">0</span>
+          <span class="summary-label">Excused</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="attendance-table-container">
+      <div class="table-header">
+        <h3>Student Attendance</h3>
+        <div class="table-actions">
+          <button id="markAllPresentBtn" class="btn btn-sm btn-outline">
+            <i class="fas fa-user-check"></i> Mark All Present
+          </button>
+          <button id="saveAttendanceBtn" class="btn btn-sm btn-primary" disabled>
+            <i class="fas fa-save"></i> Save Changes
+          </button>
+        </div>
+      </div>
+      
+      <div class="table-responsive">
+        <table class="attendance-table">
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Student Name</th>
+              <th>Status</th>
+              <th>Marked At</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTableBody">
+            <!-- Will be populated by JavaScript -->
+            <tr>
+              <td colspan="6" class="text-center">
+                <div class="loading-spinner">
+                  <div class="spinner"></div>
+                  <p>Loading attendance data...</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="table-footer">
+        <div class="pagination-info">
+          Showing <span id="showingFrom">0</span> to <span id="showingTo">0</span> of <span id="totalRecords">0</span> entries
+        </div>
+        <div class="pagination-controls">
+          <button id="prevPageBtn" class="btn btn-sm btn-outline" disabled>
+            <i class="fas fa-chevron-left"></i> Previous
+          </button>
+          <div class="page-numbers">
+            <span id="currentPage">1</span> / <span id="totalPages">1</span>
+          </div>
+          <button id="nextPageBtn" class="btn btn-sm btn-outline" disabled>
+            Next <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bulk Actions Panel (Hidden by default) -->
+    <div class="bulk-actions-panel" id="bulkActionsPanel">
+      <div class="bulk-actions-content">
+        <div class="selected-count">
+          <span id="selectedCount">0</span> students selected
+        </div>
+        <div class="bulk-actions-buttons">
+          <div class="dropdown">
+            <button class="btn btn-sm btn-outline dropdown-toggle" type="button" id="bulkStatusDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-tag"></i> Mark As...
+            </button>
+            <ul class="dropdown-menu" aria-labelledby="bulkStatusDropdown">
+              <li><a class="dropdown-item" href="#" data-status="present"><i class="fas fa-user-check text-success"></i> Present</a></li>
+              <li><a class="dropdown-item" href="#" data-status="absent"><i class="fas fa-user-times text-danger"></i> Absent</a></li>
+              <li><a class="dropdown-item" href="#" data-status="late"><i class="fas fa-clock text-warning"></i> Late</a></li>
+              <li><a class="dropdown-item" href="#" data-status="excused"><i class="fas fa-umbrella-beach text-info"></i> Excused</a></li>
+            </ul>
+          </div>
+          <button id="saveBulkChangesBtn" class="btn btn-sm btn-primary" disabled>
+            <i class="fas fa-save"></i> Save Changes
+          </button>
+          <button id="cancelBulkActionBtn" class="btn btn-sm btn-outline">
+            <i class="fas fa-times"></i> Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Status Modal -->
+  <div class="modal fade" id="statusModal" tabindex="-1" aria-labelledby="statusModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="statusModalLabel">Update Attendance</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="attendanceForm">
+            <input type="hidden" id="attendanceId">
+            <div class="mb-3">
+              <label for="studentName" class="form-label">Student</label>
+              <input type="text" class="form-control" id="studentName" readonly>
+            </div>
+            <div class="mb-3">
+              <label for="attendanceStatus" class="form-label">Status</label>
+              <select class="form-select" id="attendanceStatus" required>
+                <option value="present">Present</option>
+                <option value="absent">Absent</option>
+                <option value="late">Late</option>
+                <option value="excused">Excused</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="attendanceNotes" class="form-label">Notes</label>
+              <textarea class="form-control" id="attendanceNotes" rows="3" placeholder="Add any notes here..."></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="saveStatusBtn">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="../../../assets/js/config.js"></script>
+  <script src="../../../assets/js/attendance-management.js"></script>
+  <script src="../../assets/js/teacher-dashboard.js?v=202510222100"></script>
+
+</body>
+</html>
