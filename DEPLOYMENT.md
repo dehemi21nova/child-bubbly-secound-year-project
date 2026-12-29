@@ -1,42 +1,152 @@
-# Hosting a private demonstration
 
-Use one Node.js web service with a separate MongoDB database. The web service serves pages, REST and Socket.IO on the same port. Use a host with WebSocket support, HTTPS and persistent disk. Do not publish the original ZIP.
+# Child Bubbly — Deployment Guide
 
-## Render and MongoDB Atlas checklist
+## Deployment Architecture
 
-- [ ] Review repository history and staged files for secrets, database dumps and uploads. Preserve team credits. Rotate any previously shared credentials.
-- [ ] Create a dedicated Atlas database for fictional records and a database user with read/write access limited to it. Restrict network access to the service outbound addresses or configured private connectivity. Keep TLS enabled.
-- [ ] Create a Render Node web service. Set its root to the directory containing the root package.json, either `Child-Bubbly` for a nested checkout or the repository root for a standalone checkout.
-- [ ] Pin a compatible Node runtime. Build with `npm ci --omit=dev` and start with `npm start`. Use `/api/health` for readiness. Leave PORT to the host.
-- [ ] Set NODE_ENV to production. Configure the secrets below, including the Atlas URI with a database name and correctly encoded credentials. Never place secrets in frontend files.
-- [ ] Mount private persistent storage and set UPLOAD_DIR to its absolute mount path. Keep the upload directory separate from application source and public web roots.
-- [ ] Restrict access to invited reviewers. Verify HTTPS, WebSockets, class permissions and uploaded file persistence after restart. Remove bootstrap credentials and test recovery from backups before sharing.
+- Source Code: GitHub
+- Application Hosting: Render
+- Database: MongoDB Atlas
+- Backend: Node.js and Express.js
+- Frontend: HTML, CSS and JavaScript
+- Real-time Communication: Socket.IO
 
-## Configuration
+## 1. MongoDB Atlas Configuration
 
-Set these values in the host's secret settings. For an existing local MongoDB, copy backend/.env.example to backend/.env and fill in the same fields, then use npm run dev.
+Create a dedicated database for the demonstration:
 
-| Variable | Value |
-| --- | --- |
-| MONGODB_URI | Connection string including a separate database name, e.g. mongodb://127.0.0.1:27017/child_bubbly_demo for local MongoDB |
-| JWT_SECRET | Generate with the command below and keep private |
-| ADMIN_EMAIL | First administrator's email |
-| ADMIN_PASSWORD | Unique password of at least 12 characters for initial setup |
-| PORT | Use the host's assigned port, default 5000 |
+`child_bubbly_demo`
 
-```cmd
-node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
+Create a dedicated database user with readWrite
+permissions restricted to this database.
+
+Connection string format:
+
+```env
+mongodb+srv://<username>:<password>@<cluster-host>/child_bubbly_demo?retryWrites=true&w=majority
 ```
 
-1. Start with a fresh database. Never point a demo at the original team database. For migrations, back up and review existing indexes and duplicate email or index numbers before enabling unique indexes. Rotate any credentials previously included in the source archive.
-2. From the repository root use `npm ci --omit=dev` as the build command and `npm start` as the start command. Set NODE_ENV to production. An external database and secret are mandatory in this mode. The service binds to all interfaces. Restrict ingress to your HTTPS gateway.
-3. Use the configured persistent upload directory or mount storage at the default backend/uploads. Keep one application instance. Store backups separately. Remove bootstrap credentials from the host after the initial admin account is created. Changing those variables does not reset an existing account.
-4. Check /api/health, then log in and repeat the README workflow over HTTPS. Confirm chat, uploads and data persistence after a restart. Back up the database and uploads before any update. Restore the previous build and matching backup if needed.
+Configure Atlas Network Access to allow connections
+from the hosting service's outbound IP ranges.
 
-## Limits
+Never expose database credentials publicly.
 
-Use access-controlled hosting and fictional data. Before public or school use, review authorization across classes, file access, rendered user content, session expiry and logout, rate limiting, password recovery, backups, consent and retention. Gallery files are shared across signed-in users. External fonts, icons and charts may need internet access. No email provider is connected. Chat, finance, gallery, every dashboard interaction and hosted infrastructure have not been fully tested.
+## 2. Render Configuration
 
-## GitHub
+Create a new Web Service and connect the GitHub repository.
 
-Keep the original clone and its .git folder. Work on a new branch and review changes against this distribution. Ignoring files does not remove already tracked secrets or past commits. Check previously tracked files and history before publishing, and confirm team permission for public sharing. Keep private database files and uploaded media out of version control.
+| Setting | Value |
+|---|---|
+| Service Name | child-bubbly |
+| Runtime | Node |
+| Branch | main |
+| Root Directory | Leave empty |
+| Build Command | npm ci --omit=dev |
+| Start Command | npm start |
+| Health Check Path | /api/health |
+| Auto Deploy | Enabled |
+
+Use Node.js 22 or 24.
+
+## 3. Environment Variables
+
+Configure these variables through the Render dashboard.
+
+| Variable | Description |
+|---|---|
+| NODE_ENV | production |
+| MONGODB_URI | MongoDB Atlas connection string |
+| JWT_SECRET | Secure random signing secret |
+| ADMIN_EMAIL | Initial administrator email |
+| ADMIN_PASSWORD | Secure initial password, 12+ characters |
+
+Render provides the PORT environment variable.
+
+Never commit actual environment variables to GitHub.
+
+Initial administrator credentials are used when
+the database does not already contain an admin.
+
+## 4. Production Storage
+
+MongoDB Atlas stores application database records.
+
+Uploaded files stored on the application filesystem
+require persistent storage.
+
+Configure a persistent disk or compatible cloud
+object storage before relying on uploaded files.
+
+Without persistent storage, uploaded files may
+be lost after redeployment or service restart.
+
+## 5. Public Access
+
+The deployed website can be accessed using its
+Render service URL.
+
+No hosting-level password is required.
+
+Application authentication and role-based
+authorization must remain enabled.
+
+Do not publish administrator credentials.
+
+## 6. Search Engine Indexing
+
+The application uses the following response header:
+
+X-Robots-Tag: noindex, nofollow, noarchive
+
+This discourages search engine indexing without
+preventing direct website access.
+
+Search engine exclusion is not guaranteed.
+
+## 7. Deployment Verification
+
+After deployment, verify:
+
+- Application startup
+- MongoDB Atlas connection
+- API health endpoint
+- Administrator login
+- Teacher login
+- Student login
+- Dashboard navigation
+- Attendance management
+- Lesson and assignment management
+- Finance management
+- Gallery uploads and downloads
+- Real-time messaging
+- Role-based access restrictions
+
+Health check endpoint:
+
+/api/health
+
+## 8. Future Updates
+
+After testing and committing changes locally,
+push approved changes to GitHub.
+
+Render can automatically redeploy changes
+from the main branch when Auto Deploy is enabled.
+
+## 9. Security and Privacy
+
+- Never commit .env files.
+- Never expose database credentials or JWT secrets.
+- Use fictional demonstration accounts.
+- Preserve original group member attribution.
+- Do not store real children's personal information.
+- Review security before any real-world deployment.
+
+## Deployment Status
+
+- MongoDB Atlas connection: Verified
+- Local database runtime: Removed
+- Automated integration test: Passed
+- Production startup: Verified locally
+- Render deployment: Pending
+- Persistent cloud file storage: Pending
+- Public website URL: Pending

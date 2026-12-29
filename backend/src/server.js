@@ -10,14 +10,11 @@ dotenv.config();
 const {directory: uploadDir} = require('../middleware/uploads');
 require('node:fs').mkdirSync(uploadDir, {recursive:true});
 if (process.argv.includes('--production')) process.env.NODE_ENV = 'production';
-delete process.env.LOCAL_DEMO;
-if (process.env.NODE_ENV !== 'production') {
-    process.env.JWT_SECRET ||= require('node:crypto').randomBytes(32).toString('hex');
-    if (!process.env.MONGODB_URI) {
-        process.env.LOCAL_DEMO = '1';
-        process.env.NODE_ENV = 'development';
-    }
+
+if (!process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI is required. Configure backend/.env');
 }
+
 if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
     throw Error('Set a random JWT_SECRET of at least 32 characters');
 }
@@ -56,6 +53,7 @@ app.use((req,res,next) => {
     res.set('X-Content-Type-Options','nosniff');
     res.set('Referrer-Policy','same-origin');
     res.set('X-Frame-Options','SAMEORIGIN');
+    res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
     if(req.path.startsWith('/api/')) res.set('Cache-Control','no-store');
     next();
 });
@@ -317,7 +315,7 @@ const startServer = (initialPort, maxRetries = 10) => {
 
 if (require.main === module) {
     connectDB().then(() => {
-        if (process.env.LOCAL_DEMO) console.info('Local admin login is saved in .local/admin.txt in the project root.');
+        
         startServer(PORT, process.env.NODE_ENV === 'production' ? 0 : 10);
     }).catch(async error => {
         console.error('Startup failed:', error.message.replace(/mongodb[^ ]+/gi,'[database]'));

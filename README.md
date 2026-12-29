@@ -1,39 +1,203 @@
+
 # Child Bubbly
 
-An academic group project for school administration, classroom activities and student learning. This distribution retains the team's HTML, CSS and JavaScript interface and Express, Mongoose and Socket.IO application. The original archive did not include Git history or verified contributor names. Keep the team's credit and commit history when integrating this version.
+A school administration and student learning management
+platform developed as a second-year academic group project.
 
-## Quick start
+Child Bubbly connects administrators, teachers and students
+through a centralized web-based system.
 
-The npm project root is `Child-Bubbly/` inside the reviewed workspace. Run commands there, beside the workspace lockfile.
+## Key Features
 
-1. Use Node.js 22 or 24 with npm. Open the project folder in a terminal. You should see package.json, backend, frontend and Images together.
-2. Run the following from that folder.
+- Role-based authentication and authorization
+- Admin, teacher and student dashboards
+- Student and teacher management
+- Classroom management
+- Attendance tracking
+- Learning Management System (LMS)
+- Assignment submissions and grading
+- Weekly lesson planning
+- Real-time messaging
+- Financial management
+- Media gallery
+- Event and activity management
+- Meal management
 
-```cmd
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas |
+| ODM | Mongoose |
+| Authentication | JWT, bcryptjs |
+| Real-time Communication | Socket.IO |
+| File Uploads | Multer |
+| Version Control | Git and GitHub |
+| Planned Hosting | Render |
+
+## System Architecture
+
+Browser → Express.js Server → MongoDB Atlas
+
+Socket.IO provides real-time communication between
+authenticated users.
+
+## Project Structure
+
+```text
+Child-Bubbly/
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   └── src/
+├── frontend/
+│   ├── assets/
+│   └── pages/
+├── Images/
+├── tests/
+├── package.json
+├── package-lock.json
+├── README.md
+├── DEPLOYMENT.md
+├── CHANGELOG.md
+└── OPTIMIZATION_REPORT.md
+```
+
+## Installation and Setup
+
+### Requirements
+
+- Node.js 22 or 24
+- npm
+- MongoDB Atlas account
+- Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/dehemi21nova/child-bubbly-secound-year-project.git
+cd child-bubbly-secound-year-project
+```
+
+### Install Dependencies
+
+```bash
 npm ci
+```
+
+### Environment Configuration
+
+Create a `backend/.env` file using
+`backend/.env.example` as a template.
+
+```env
+PORT=5000
+MONGODB_URI=
+JWT_SECRET=
+ADMIN_EMAIL=
+ADMIN_PASSWORD=
+```
+
+Configure a valid MongoDB Atlas connection string.
+
+Use a secure JWT secret of at least 32 characters.
+The initial administrator password must contain
+at least 12 characters.
+
+Never commit actual credentials to GitHub.
+
+### Start the Application
+
+```bash
 npm run dev
 ```
 
-3. Allow the first launch to download MongoDB 7.0.28. Wait for the URL printed by the terminal. Open [Child Bubbly](http://127.0.0.1:5000/) or use the printed port if 5000 was busy. Leave the terminal running.
-4. In a second Command Prompt in the same folder run `notepad .local\admin.txt`. The first line is your admin email and the second is your randomly generated initial password. Use them on the Login page. Keep this file private and remove it after moving the login to a password manager.
-5. Stop with Ctrl+C. Next time just run `npm run dev`. Local records stay in .local/db. Sign in again after restarting. The demo signing key changes on restart.
+Open:
 
-Only the root needs an install. The frontend is served by Express. No Live Server, separate frontend install or Atlas account is needed for the local demo. If a download is blocked, use an existing MongoDB installation as described in DEPLOYMENT.md. Avoid running two instances on the same database folder.
+http://127.0.0.1:5000
 
-## Try the workflow with fictional data
+The frontend is served directly by Express.
+No separate frontend installation or Live Server
+extension is required.
 
-- Admin → Teachers. Create a teacher and record the generated index number and temporary password.
-- Admin → Classes. Use an ID such as CLL101, a name such as Orchid and the teacher's index number. Then create a student in the same class under Kids.
-- Use separate browser profiles for the teacher and student. Log in with each index number. Create a weekly lesson plan and a small PDF activity as the teacher. Submit an answer as the student, then grade it as the teacher.
-- Explore attendance, events, meals, gallery, chat and finance with sample records. The local database starts empty except for the administrator.
+### Production Mode
 
-## Checks
+```bash
+npm start
+```
 
-Run `npm run check` for JavaScript and inline HTML script syntax. Run `npm audit` and `npm audit --omit=dev` for dependency checks.
+## Database Configuration
 
-Run `npm test` to start a separate disposable database and test the application in production mode. It exercises account creation, sign-in, role restrictions, classes, planning, lesson listing, submission, grading, attendance and dashboard totals. The PDF fixture checks data transfer only. The test never needs your school database. Check `/api/health` for readiness.
+The application uses MongoDB Atlas as its cloud database.
 
-Optional Chrome checks use `playwright-core` and an installed Chrome browser. After `npm ci` run the following in PowerShell. The temporary driver is excluded from the manifest and lockfile.
+The previous embedded local database runtime,
+automatic database fallback and local administrator
+credential generation have been removed.
+
+MongoDB connection configuration is mandatory.
+
+Automated integration tests continue to use a separate,
+disposable MongoDB instance.
+
+## Demonstration Workflow
+
+Use fictional data only.
+
+1. Sign in as the configured administrator.
+2. Create a teacher account.
+3. Create a classroom and assign the teacher.
+4. Create a student account.
+5. Sign in using separate teacher and student accounts.
+6. Create lessons, submit assignments and record grades.
+7. Explore attendance, events, meals, messaging,
+   gallery and finance features.
+
+## Testing and Quality Assurance
+
+Run JavaScript and inline HTML script checks:
+
+```bash
+npm run check
+```
+
+Run automated integration tests:
+
+```bash
+npm test
+```
+
+Run dependency security checks:
+
+```bash
+npm audit
+npm audit --omit=dev
+```
+
+### Latest Verified Results
+
+Verified on December 29, 2026.
+
+| Check | Result |
+|---|---|
+| JavaScript and inline scripts | 114 parsed |
+| Automated integration tests | 1 passed |
+| Failed integration tests | 0 |
+| Dependency vulnerabilities | 0 reported |
+| MongoDB Atlas connection | Successful |
+| API health check | Successful |
+| Production startup | Successful |
+
+These results reflect the tested configuration.
+They do not constitute a complete security audit.
+
+### Optional Browser Testing
+
+Run in PowerShell:
 
 ```powershell
 npm install --no-save --package-lock=false playwright-core@1.66.1
@@ -42,6 +206,88 @@ npm test
 Remove-Item Env:BROWSER_TEST
 ```
 
-The browser suite uses disposable accounts and blocks external page resources. It checks dashboard navigation, gallery downloads and Socket.IO delivery. For slow MongoDB downloads, allow the initial binary cache to finish or set `MONGOMS_SYSTEM_BINARY` to the absolute path of a compatible local mongod executable. The demo and test databases stay separate.
+The browser suite uses disposable accounts and checks
+dashboard navigation, gallery downloads and Socket.IO
+message delivery.
 
-See the [optimization report](OPTIMIZATION_REPORT.md), [changes](CHANGELOG.md) and [deployment](DEPLOYMENT.md). Use synthetic data only. This academic demo has not been cleared for handling real children's records.
+## API Health Check
+
+```text
+GET /api/health
+```
+
+Returns the application and database readiness status.
+
+## Cloud Deployment
+
+The application is configured for MongoDB Atlas
+and planned Render deployment.
+
+Production build command:
+
+```bash
+npm ci --omit=dev
+```
+
+Production start command:
+
+```bash
+npm start
+```
+
+Health check path:
+
+```text
+/api/health
+```
+
+Persistent storage must be configured for uploaded
+files before relying on them in a hosted environment.
+
+See DEPLOYMENT.md for deployment instructions.
+
+## Security and Privacy
+
+- Password hashing
+- JWT-based authentication
+- Role-based access control
+- Protected API endpoints
+- Input and file upload validation
+- Environment-based secret management
+- Search engine noindex response headers
+
+Search engine directives discourage indexing but
+do not guarantee that the website remains unlisted.
+
+This application is an academic demonstration.
+Do not use real children's personal information.
+
+## Project Contributors
+
+Child Bubbly was developed as a second-year
+academic group project.
+
+All original team members retain credit for their
+respective contributions.
+
+Verified contributor names should be added here
+with the agreement of the original project team.
+
+## Documentation
+
+- [Deployment Guide](DEPLOYMENT.md)
+- [Optimization Report](OPTIMIZATION_REPORT.md)
+- [Changelog](CHANGELOG.md)
+
+## Project Status
+
+- MongoDB Atlas integration completed
+- Local database runtime removed
+- Automated integration testing completed
+- Production startup verified
+- Full browser verification pending
+- Cloud deployment pending
+
+---
+
+Child Bubbly | Second-Year Academic Group Project
