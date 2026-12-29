@@ -92,8 +92,7 @@ npm ci
 
 ### Environment Configuration
 
-Create a `backend/.env` file using
-`backend/.env.example` as a template.
+Create `backend/.env` using the template below.
 
 ```env
 PORT=5000
@@ -146,12 +145,33 @@ disposable MongoDB instance.
 
 ## Demonstration Workflow
 
-Use fictional data only.
+### Manual test accounts
+
+Use fictional data in a demo database. Open [Child Bubbly](http://127.0.0.1:5000)
+and sign in as the administrator first.
+
+| Role | Email or index number | Password |
+| --- | --- | --- |
+| Admin | `ADMIN_EMAIL` from `backend/.env` | Initial value of `ADMIN_PASSWORD` from `backend/.env` |
+| Teacher | `TT1001` | `Teacher@123` |
+| Student | `STU1001` | `Student@123` |
+
+The server creates the initial admin only if no admin exists.
+Changing `backend/.env` does not reset an existing admin's password.
+
+The teacher and student entries are examples. Create these accounts
+in the admin dashboard using the index numbers and passwords above.
+If an account already exists, use its current password.
+
+Automated tests use `admin@example.test`, `TT1001` and `STU1001` in a
+disposable database with a new random password for each run.
+
+### Try the school workflow
 
 1. Sign in as the configured administrator.
-2. Create a teacher account.
+2. Create the teacher account if needed.
 3. Create a classroom and assign the teacher.
-4. Create a student account.
+4. Create the student account if needed.
 5. Sign in using separate teacher and student accounts.
 6. Create lessons, submit assignments and record grades.
 7. Explore attendance, events, meals, messaging,
@@ -291,3 +311,23 @@ with the agreement of the original project team.
 ---
 
 Child Bubbly | Second-Year Academic Group Project
+
+
+## Live Demo
+
+[Launch Child Bubbly](https://child-bubbly.onrender.com)
+
+### Deployment Details
+
+- Hosting: Render Free Web Service
+- Database: MongoDB Atlas
+- Runtime: Node.js
+- Deployment: GitHub Continuous Deployment
+- HTTPS: Enabled
+- Search Engine Indexing: Noindex configured
+- Deployment Date: December 29, 2026
+
+Note: The free hosting instance may take additional
+time to start after a period of inactivity.
+
+This application is intended for academic demonstration.
