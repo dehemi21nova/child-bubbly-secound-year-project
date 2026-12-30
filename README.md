@@ -254,6 +254,8 @@ npm audit
 npm audit --omit=dev
 ```
 
+The [proposed CI workflow](https://github.com/dehemi21nova/child-bubbly-secound-year-project/pull/1) remains separate from the default branch at the time of this documentation review.
+
 ### Latest Verified Results
 
 The previous README records these results for December 29, 2026. They are historical project-reported results; the documentation update did not rerun these checks.
