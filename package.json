@@ -8,7 +8,7 @@
     "dev": "node backend/src/server.js",
     "start": "node backend/src/server.js --production",
     "check": "node tests/syntax.js",
-    "test": "node --test tests/system.test.js"
+    "test": "node --test tests/security.test.js tests/system.test.js"
   },
   "devDependencies": {"mongodb-memory-server-core":"12.1.0"}
 }

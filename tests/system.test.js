@@ -19,7 +19,7 @@ test('School workflow on an isolated MongoDB instance', {timeout:1800000}, async
   t.after(()=>fs.rm(uploadDir,{recursive:true,force:true}));
   const server = spawn(process.execPath,[path.resolve(__dirname,'../backend/src/server.js'),'--production'],{
     env:{...process.env,UPLOAD_DIR:uploadDir,PORT:String(port), MONGODB_URI:mongo.getUri('test_school'),
-      JWT_SECRET:randomBytes(32).toString('hex'),ADMIN_EMAIL:'admin@example.test',ADMIN_PASSWORD:password},
+      LOCAL_DEMO:'true',JWT_SECRET:randomBytes(32).toString('hex'),ADMIN_EMAIL:'admin@example.test',ADMIN_PASSWORD:password},
     stdio:['ignore','pipe','inherit']
   });
   t.after(async () => {
@@ -52,6 +52,24 @@ test('School workflow on an isolated MongoDB instance', {timeout:1800000}, async
   await api('media',null,null,401);
   const login=async identifier=>(await api('auth/login',null,{identifier,password})).data.token;
   const admin=await login('admin@example.test');
+  assert.equal((await api('auth/recovery')).demoEnabled,false);
+  await api('auth/forgot-password',null,{identifier:'admin@example.test'},403);
+  await api('auth/verify-reset-token',null,{token:'invalid'},403);
+  await api('auth/reset-password',null,{token:'invalid',newPassword:'test'},403);
+  await api('auth/verify',admin);
+  await api('auth/verify','invalid-token',null,401);
+  await api('auth/login',null,{identifier:'admin@example.test',password:[]},400);
+  for (const query of ['?page=0','?limit=101','?limit=-1','?page=1abc','?limit=1&limit=2']) {
+    await api('user/all'+query,admin,null,400);
+  }
+  const listed=(await api('user/all?page=1&limit=1',admin)).data.users;
+  assert.equal(listed.length,1);
+  assert.ok(!('password' in listed[0]) && !('passwordResetToken' in listed[0]));
+  const worker=await fetch(base+'/sw.js');
+  assert.equal(worker.status,200);
+  assert.match(worker.headers.get('cache-control'),/no-store/);
+  assert.match(await worker.text(),/registration.unregister/);
+  await api('admin/users',admin,{firstName:'Demo',lastName:'Teacher',role:'teacher',indexNo:'TT1999',password:'x'.repeat(73)},400);
   const create=(role,indexNo)=>api('admin/users',admin,{
     firstName:'Demo',lastName:role,role,indexNo,password,profile:role==='student'?{classId:'CLL101',gender:'male'}:{}
   },201);
@@ -169,5 +187,6 @@ test('School workflow on an isolated MongoDB instance', {timeout:1800000}, async
   });
   assert.equal(deactivate.status,200);
   await api('student/profile',student,null,401);
+  await api('auth/verify',student,null,401);
   await api('media/'+media._id,admin,null,404);
 });

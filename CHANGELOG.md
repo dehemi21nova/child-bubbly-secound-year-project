@@ -1,3 +1,10 @@
+## [Unreleased] — Authentication and privacy improvements
+
+- Hardened token validation and bounded login attempts.
+- Disabled demo password recovery in production; removed misleading login controls.
+- Retired stale offline caching and removed the unreferenced prototype script, stylesheet and manifest.
+- Bounded admin user pagination and added security regression tests.
+
 
 ## [Unreleased] - 2026-12-29
 

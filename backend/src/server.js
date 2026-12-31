@@ -3,7 +3,7 @@ const compression = require('compression');
 const dotenv = require('dotenv');
 const path = require('path');
 const { Server } = require('socket.io');
-const jwt = require('jsonwebtoken');
+const { verifySessionToken } = require('../utils/sessionToken');
 
 process.chdir(path.resolve(__dirname, '..'));
 dotenv.config();
@@ -54,7 +54,7 @@ app.use((req,res,next) => {
     res.set('Referrer-Policy','same-origin');
     res.set('X-Frame-Options','SAMEORIGIN');
     res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
-    if(req.path.startsWith('/api/')) res.set('Cache-Control','no-store');
+    if(req.path === '/api' || req.path.startsWith('/api/')) res.set('Cache-Control','no-store');
     next();
 });
 app.use(express.json({limit:'10mb'}));
@@ -65,6 +65,12 @@ app.use('/uploads', (req,res,next) => {
     res.set('Cache-Control','private, no-store');
     res.set('Content-Security-Policy', "default-src 'none'; sandbox");
     next();
+});
+// Retire historical root and asset-path service worker registrations.
+app.get(['/sw.js', '/assets/js/sw.js'], (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.set('Service-Worker-Allowed', '/');
+    res.sendFile(path.join(__dirname, '../../frontend/assets/js/sw.js'));
 });
 app.use(express.static(path.join(__dirname, '../../frontend')));
 
@@ -180,7 +186,7 @@ const startServer = (initialPort, maxRetries = 10) => {
                         return next(new Error('Authentication error: No token provided'));
                     }
 
-                    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+                    const decoded = verifySessionToken(token);
                     const user = await User.findById(decoded.userId).select('isActive firstName lastName role indexNo').lean();
 
                     if (!user || !user.isActive) {

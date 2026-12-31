@@ -90,17 +90,17 @@ const CUBBY_CONFIG = {
         },
         caching: {
             staticAssets: true,
-            apiResponses: true,
+            apiResponses: false,
             duration: 24 * 60 * 60 * 1000 // 24 hours
         }
     },
 
     // PWA Configuration
     pwa: {
-        enabled: true,
-        installPrompt: true,
-        offlineSupport: true,
-        backgroundSync: true,
+        enabled: false,
+        installPrompt: false,
+        offlineSupport: false,
+        backgroundSync: false,
         notifications: {
             enabled: false,
             vapidKey: '' // Add your VAPID key
@@ -202,9 +202,9 @@ const CUBBY_CONFIG = {
         darkMode: false,
         notifications: false,
         sharing: true,
-        offline: true,
-        installPrompt: true,
-        backgroundSync: true,
+        offline: false,
+        installPrompt: false,
+        backgroundSync: false,
         keyboardShortcuts: true,
         searchFunctionality: false,
         chatSupport: false,

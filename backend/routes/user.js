@@ -91,15 +91,24 @@ router.put('/profile', authMiddleware, async (req, res) => {
 // @access  Private (Admin)
 router.get('/all', authMiddleware, roleMiddleware(['admin']), async (req, res) => {
     try {
-        const page = parseInt(req.query.page) || 1;
-        const limit = parseInt(req.query.limit) || 10;
+        const pageInput = req.query.page ?? '1';
+        const limitInput = req.query.limit ?? '10';
+        const page = Number(pageInput);
+        const limit = Number(limitInput);
+        if (typeof pageInput !== 'string' || typeof limitInput !== 'string' ||
+            !/^\d+$/.test(pageInput) || !/^\d+$/.test(limitInput) ||
+            !Number.isSafeInteger(page) || page < 1 || page > 100000 ||
+            !Number.isSafeInteger(limit) || limit < 1 || limit > 100) {
+            return res.status(400).json({ success: false, message: 'Page must be 1–100000 and limit 1–100.' });
+        }
         const skip = (page - 1) * limit;
 
         const users = await User.find({})
-            .select('-password')
+            .select('-password -passwordResetToken -passwordResetExpires')
+            .lean()
             .skip(skip)
             .limit(limit)
-            .sort({ createdAt: -1 });
+            .sort({ createdAt: -1, _id: -1 });
 
         const total = await User.countDocuments({});
 

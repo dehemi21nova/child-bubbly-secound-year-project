@@ -1,22 +1,19 @@
-const jwt = require('jsonwebtoken');
+const { verifySessionToken, readBearerToken } = require('../utils/sessionToken');
 const User = require('../models/User');
 
 const authMiddleware = async (req, res, next) => {
     try {
         // Get token from header
-        const authHeader = req.header('Authorization');
+        const token = readBearerToken(req.header('Authorization'));
         
-        if (!authHeader || !authHeader.startsWith('Bearer ')) {
+        if (!token) {
             return res.status(401).json({
                 success: false,
                 message: 'Access denied. No token provided or invalid format.'
             });
         }
 
-        const token = authHeader.substring(7); // Remove 'Bearer ' prefix
-
-        // Verify token
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = verifySessionToken(token);
         
         // Check if user still exists
         const user = await User.findById(decoded.userId).select('isActive role indexNo').lean();
@@ -49,7 +46,7 @@ const authMiddleware = async (req, res, next) => {
     } catch (error) {
 
         
-        if (error.name === 'JsonWebTokenError') {
+        if (['JsonWebTokenError', 'NotBeforeError'].includes(error.name)) {
             return res.status(401).json({
                 success: false,
                 message: 'Invalid token.'
