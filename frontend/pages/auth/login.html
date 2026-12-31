@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Login - Bubby Education Platform</title>
+        <title>Login - Bubbly Education Platform</title>
     <link rel="stylesheet" href="../../assets/css/login-styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-        <meta name="description" content="Login to Bubby - The best place to learn and play for kids">
+        <meta name="description" content="Login to Bubbly - The best place to learn and play for kids">
 </head>
 <body>
     <div class="login-container">
@@ -30,22 +30,20 @@
                 </svg>
             </div>
 
-            <!-- Hidden email field for better autofill support -->
-            <input type="email" style="display: none;" autocomplete="email">
             
             <!-- ID / Email -->
             <div class="form-group">
-                <label for="indexNo">ID</label>
+                <label for="indexNo">Email or index number</label>
                 <div class="input-container">
                     <i class="fas fa-user input-icon"></i>
                     <input 
                         type="text" 
                         id="indexNo" 
-                        name="indexNo" 
-                        placeholder="Enter your Index No"
+                        name="identifier" 
+                        placeholder="Enter your email or index number"
                         required 
                         autocomplete="username"
-                        data-user-typed="false"
+                        maxlength="254"
                     >
                 </div>
             </div>
@@ -62,20 +60,18 @@
                         placeholder="Enter your Password"
                         required 
                         autocomplete="current-password"
-                        data-user-typed="false"
+                        maxlength="1024"
                     >
-                    <button type="button" class="password-toggle" onclick="togglePassword()" aria-label="Toggle password visibility">👁️</button>
+                    <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">👁️</button>
                 </div>
             </div>
 
             <!-- Options row -->
             <div class="form-options">
-                <label class="checkbox">
-                    <input type="checkbox" id="rememberMe" autocomplete="off">
-                    Remember me
-                </label>
-                <a class="forgot-password" href="../../forgot-password.html">Forgot Password</a>
+                <a class="forgot-password" href="../../forgot-password.html">Forgot password?</a>
             </div>
+
+            <p id="loginStatus" class="login-status" role="status" aria-live="polite"></p>
 
             <!-- Submit -->
             <button type="submit" class="login-btn">

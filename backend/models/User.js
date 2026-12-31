@@ -19,7 +19,8 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: [true, 'Password is required'],
-        minlength: [4, 'Password must be at least 4 characters long']
+        minlength: [4, 'Password must be at least 4 characters long'],
+        validate: [value => Buffer.byteLength(value, 'utf8') <= 72, 'Password must be at most 72 UTF-8 bytes']
     },
     firstName: {
         type: String,

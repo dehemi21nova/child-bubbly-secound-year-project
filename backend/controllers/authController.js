@@ -1,10 +1,11 @@
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
+const { verifySessionToken, readBearerToken } = require('../utils/sessionToken');
 
 // Generate JWT Token
 const generateToken = (userId) => {
     return jwt.sign(
-        { userId },
+        { userId: String(userId) },
         process.env.JWT_SECRET,
         { expiresIn: process.env.JWT_EXPIRE || '7d' }
     );
@@ -14,10 +15,10 @@ const generateToken = (userId) => {
 const login = async (req, res) => {
     try {
 
-        const { identifier, password } = req.body; // identifier can be email or indexNo
+        const { identifier, password } = req.body || {}; // identifier can be email or indexNo
 
         // Validate input
-        if (typeof identifier !== 'string' || !identifier.trim() || typeof password !== 'string' || !password) {
+        if (typeof identifier !== 'string' || !identifier.trim() || identifier.trim().length > 254 || typeof password !== 'string' || !password || password.length > 1024) {
 
             return res.status(400).json({
                 success: false,
@@ -48,11 +49,7 @@ const login = async (req, res) => {
 
         // Check if user is active
         if (!user.isActive) {
-
-            return res.status(401).json({
-                success: false,
-                message: 'Account is deactivated. Please contact administrator.'
-            });
+            return res.status(401).json({ success: false, message: 'Invalid login credentials' });
         }
 
         // Verify password
@@ -172,7 +169,7 @@ const getProfile = async (req, res) => {
 // Verify JWT token
 const verify = async (req, res) => {
     try {
-        const token = req.header('Authorization')?.replace('Bearer ', '');
+        const token = readBearerToken(req.header('Authorization'));
         
         if (!token) {
             return res.status(401).json({
@@ -181,7 +178,7 @@ const verify = async (req, res) => {
             });
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = verifySessionToken(token);
         const user = await User.findById(decoded.userId).select('email firstName lastName indexNo role createdAt isActive').lean();
         
         if (!user || !user.isActive) {
@@ -206,8 +203,7 @@ const verify = async (req, res) => {
         });
 
     } catch (error) {
-        console.error('Token verification error:', error);
-        if (error.name === 'JsonWebTokenError') {
+        if (['JsonWebTokenError', 'NotBeforeError'].includes(error.name)) {
             return res.status(401).json({
                 success: false,
                 message: 'Invalid token'
@@ -218,6 +214,7 @@ const verify = async (req, res) => {
                 message: 'Token expired'
             });
         }
+        console.error('Token verification error:', error);
         res.status(500).json({
             success: false,
             message: 'Token verification failed'
@@ -228,21 +225,21 @@ const verify = async (req, res) => {
 // Change password
 const changePassword = async (req, res) => {
     try {
-        const { currentPassword, newPassword } = req.body;
+        const { currentPassword, newPassword } = req.body || {};
         const userId = req.user.userId;
 
         // Validate input
-        if (!newPassword) {
+        if (typeof newPassword !== 'string' || !newPassword) {
             return res.status(400).json({
                 success: false,
                 message: 'New password is required'
             });
         }
 
-        if (newPassword.length < 4) {
+        if (newPassword.length < 4 || Buffer.byteLength(newPassword, 'utf8') > 72) {
             return res.status(400).json({
                 success: false,
-                message: 'New password must be at least 4 characters long'
+                message: 'New password must be at least 4 characters and at most 72 UTF-8 bytes'
             });
         }
 
@@ -257,6 +254,9 @@ const changePassword = async (req, res) => {
 
         // For first login users, they might not need to provide current password
         if (currentPassword) {
+            if (typeof currentPassword !== 'string' || currentPassword.length > 1024) {
+                return res.status(400).json({ success: false, message: 'Invalid current password' });
+            }
             // Verify current password only if provided
             const isCurrentPasswordValid = await user.comparePassword(currentPassword);
             if (!isCurrentPasswordValid) {
@@ -329,9 +329,9 @@ const skipPasswordChange = async (req, res) => {
 const forgotPassword = async (req, res) => {
     try {
 
-        const { identifier } = req.body; // email or indexNo
+        const { identifier } = req.body || {}; // email or indexNo
 
-        if (!identifier) {
+        if (typeof identifier !== 'string' || !identifier.trim() || identifier.trim().length > 254) {
 
             return res.status(400).json({
                 success: false,
@@ -366,10 +366,8 @@ const forgotPassword = async (req, res) => {
 
         res.status(200).json({
             success: true,
-            message: 'Password reset token generated. In production, this would be sent via email.',
-            // Only for development - REMOVE IN PRODUCTION
-            resetToken: process.env.NODE_ENV === 'development' ? resetToken : undefined,
-            note: 'Check your email for password reset instructions (when email is configured)'
+            message: 'Local demo reset token generated. No email has been sent.',
+            resetToken
         });
 
     } catch (error) {
@@ -386,10 +384,10 @@ const forgotPassword = async (req, res) => {
 const resetPassword = async (req, res) => {
     try {
 
-        const { token, newPassword, confirmPassword } = req.body;
+        const { token, newPassword, confirmPassword } = req.body || {};
 
         // Validation checks
-        if (!token) {
+        if (typeof token !== 'string' || !/^[a-f0-9]{64}$/i.test(token)) {
 
             return res.status(400).json({
                 success: false,
@@ -397,7 +395,7 @@ const resetPassword = async (req, res) => {
             });
         }
 
-        if (!newPassword) {
+        if (typeof newPassword !== 'string' || !newPassword) {
 
             return res.status(400).json({
                 success: false,
@@ -421,11 +419,11 @@ const resetPassword = async (req, res) => {
             });
         }
 
-        if (newPassword.length < 4) {
+        if (newPassword.length < 4 || Buffer.byteLength(newPassword, 'utf8') > 72) {
 
             return res.status(400).json({
                 success: false,
-                message: 'Password must be at least 4 characters long'
+                message: 'Password must be at least 4 characters and at most 72 UTF-8 bytes'
             });
         }
 
@@ -465,7 +463,7 @@ const resetPassword = async (req, res) => {
         console.error('❌ Stack:', error.stack);
         res.status(500).json({
             success: false,
-            message: 'Error resetting password: ' + error.message
+            message: 'Error resetting password'
         });
     }
 };
@@ -473,9 +471,9 @@ const resetPassword = async (req, res) => {
 // Verify reset token
 const verifyResetToken = async (req, res) => {
     try {
-        const { token } = req.body;
+        const { token } = req.body || {};
 
-        if (!token) {
+        if (typeof token !== 'string' || !/^[a-f0-9]{64}$/i.test(token)) {
             return res.status(400).json({
                 success: false,
                 message: 'Reset token is required'

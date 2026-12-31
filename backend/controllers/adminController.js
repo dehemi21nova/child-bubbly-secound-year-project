@@ -62,6 +62,10 @@ const createUser = async (req, res) => {
 
         // Use provided indexNo and password, or generate them
         const userIndexNo = (indexNo ? String(indexNo).trim().toUpperCase() : null) || await generateIndexNumber(userRole);
+        if (password !== undefined && password !== '' &&
+            (typeof password !== 'string' || password.length < 4 || Buffer.byteLength(password, 'utf8') > 72)) {
+            return res.status(400).json({ success: false, message: 'Password must be at least 4 characters and at most 72 UTF-8 bytes' });
+        }
         const userPassword = password || generateRandomPassword();
 
         // Ensure provided indexNo (if any) is unique after normalization

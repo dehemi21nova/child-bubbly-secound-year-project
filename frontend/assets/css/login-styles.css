@@ -103,7 +103,7 @@ body {
 }
 
 .form-group input::placeholder {
-    color: #CFCFCF;
+    color: #717171;
     font-weight: 500;
 }
 
@@ -142,24 +142,9 @@ body {
 
 .form-options {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
-    margin-bottom: 2rem;
-}
-
-.checkbox {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    cursor: pointer;
-    color: #666;
-    font-size: 0.9rem;
-}
-
-.checkbox input[type="checkbox"] {
-    width: auto;
-    margin: 0;
-    padding: 0;
+    margin-bottom: 1rem;
 }
 
 .forgot-password {
@@ -377,3 +362,15 @@ body {
         font-size: 2rem;
     }
 }
+/* Accessible login states; the message stays visible until the next attempt. */
+.login-form .login-status {
+    color: #9c2525;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin: 0 0 1rem;
+}
+.login-status:empty { display: none; }
+.login-form .login-status[data-kind="success"] { color: #246b35; }
+#password { padding-right: 3.5rem; }
+.login-btn:disabled { cursor: wait; opacity: 0.7; transform: none; }
+.login-form :focus-visible { outline: 2px solid #9a4a00; outline-offset: 3px; }

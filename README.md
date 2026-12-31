@@ -215,6 +215,8 @@ and sign in as the administrator first.
 The server creates the initial admin only if no admin exists.
 Changing `backend/.env` does not reset an existing admin's password.
 
+**Account recovery:** deployed instances use administrator-assisted recovery; no reset email is sent. A local-only demo can be enabled with `NODE_ENV=development` and `LOCAL_DEMO=true` using synthetic accounts. It is disabled in production even if the flag is set. Authenticated features require an internet connection; legacy offline caches are retired. Login throttling is process-local; deployments behind shared proxies may need infrastructure-level rate limiting.
+
 The teacher and student entries are examples. Create these accounts
 in the admin dashboard using the example index numbers and unique test passwords.
 If an account already exists, use its current password.
