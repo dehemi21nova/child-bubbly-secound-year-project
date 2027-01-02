@@ -1,62 +1,60 @@
 <p align="center">
-  <img src="Images/logo.jpg" alt="Child Bubbly logo" width="130">
+  <img src="Images/logo.jpg" alt="Child Bubbly logo" width="110">
 </p>
 
 <h1 align="center">Child Bubbly</h1>
-<p align="center"><strong>Nursery & Learning Management System</strong></p>
-<p align="center">A second-year academic group project connecting administrators, teachers and students in one platform.</p>
-
+<p align="center"><strong>Nursery and Learning Management System</strong></p>
 <p align="center">
-  <a href="https://child-bubbly.onrender.com"><strong>Live Demo</strong></a> ·
-  <a href="#screenshots">Screenshots</a> ·
-  <a href="#quick-start">Quick Start</a>
+  <a href="https://child-bubbly.onrender.com/"><strong>Open Live Demo ↗</strong></a> ·
+  <a href="#dashboards">Dashboards</a> ·
+  <a href="#run-locally">Run Locally</a>
 </p>
 
-## Key features
+Child Bubbly brings nursery administration and classroom learning together. Our team built it as a second-year group project to help staff manage daily records and give students one place to find lessons, submit work and check grades.
 
-- **Administration:** Manage students, teachers, classes, attendance, fees and school operations.
-- **Learning management:** Lesson plans, assignments, submissions and grading.
-- **Communication:** Real-time chat, events, meal schedules and media galleries.
-- **Role-based access:** Dedicated admin, teacher and student dashboards with JWT authentication.
+![Child Bubbly homepage](docs/screenshots/home.webp)
 
-## Screenshots
+## Dashboards
 
-![Bubbly homepage](docs/screenshots/home.webp)
+| Role | What you can do |
+| --- | --- |
+| Administrator | Manage student and teacher accounts, organize classes, track attendance and record fees. |
+| Teacher | Plan lessons, share assignments, review submissions and assign grades. |
+| Student | Access lesson materials, submit answers and view grades. |
 
-| Login | Admin dashboard |
-|:---:|:---:|
-| ![Login screen](docs/screenshots/login.webp) | ![Admin dashboard](docs/screenshots/admin-dashboard.png) |
+The platform also supports real-time chat, school events, meal schedules and photo galleries.
 
-| Teacher academic activity | Student dashboard |
-|:---:|:---:|
-| ![Teacher academic activity](docs/screenshots/teacher-lms.png) | ![Student dashboard](docs/screenshots/student-dashboard.png) |
+| Sign in | Administration |
+| :---: | :---: |
+| ![Sign-in screen](docs/screenshots/login.webp) | ![Administrator dashboard](docs/screenshots/admin-dashboard.png) |
+| **Teacher workspace** | **Student dashboard** |
+| ![Teacher view of learning activities](docs/screenshots/teacher-lms.png) | ![Student dashboard](docs/screenshots/student-dashboard.png) |
 
-*Dashboard previews use fictional local test accounts and example data, including the illustrative fee figures.*
+*The screenshots use sample data. Please use fictional records and test accounts only in the live demo.*
 
 ## Tech stack
 
-HTML · CSS · JavaScript · Node.js · Express · MongoDB Atlas · Mongoose · Socket.IO · JWT · Multer
+- **Frontend** — HTML, CSS and JavaScript
+- **Backend** — Node.js, Express, Socket.IO and JWT authentication
+- **Database** — MongoDB Atlas with Mongoose
 
-## Quick start
+## Run locally
 
-Requires Node.js 20.19+ (22 or 24 recommended), npm and MongoDB.
+You'll need Node.js 20.19 or later, npm and a local MongoDB instance or Atlas cluster.
 
 ```bash
 git clone https://github.com/dehemi21nova/child-bubbly-secound-year-project.git
 cd child-bubbly-secound-year-project
 npm ci
+cp backend/.env.example backend/.env
 ```
 
-Copy [`backend/.env.example`](backend/.env.example) to `backend/.env`. Set your MongoDB URI, JWT secret (32+ characters), admin email and initial admin password (12+ characters). Never commit credentials.
+Edit `backend/.env` using the [example configuration](backend/.env.example). Set `MONGODB_URI` to your connection string and `JWT_SECRET` to a random secret of at least 32 characters. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (at least 12 characters) for the first administrator account.
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:5000](http://localhost:5000). The initial admin is created only if none exists; create teacher and student demo accounts from the admin dashboard.
+Open [localhost:5000](http://localhost:5000) and sign in with your admin credentials. The server creates the initial account only when the database has no administrator.
 
-**Tests:** `npm run check` · `npm test` (isolated MongoDB).
-
-[Deployment guide](DEPLOYMENT.md) · [Optimization report](OPTIMIZATION_REPORT.md) · [Changelog](CHANGELOG.md)
-
-> Academic demonstration. Use fictional student records and test accounts only. The hosted demo may take time to wake up.
+Run `npm run check` for syntax checks and `npm test` for security and system tests. For hosting instructions, see the [Render deployment guide](DEPLOYMENT.md).
